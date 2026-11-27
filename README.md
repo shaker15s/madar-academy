@@ -1,5 +1,9 @@
 # Madar · مدار — a bilingual online programming academy
 
+**Live demo:** https://shaker1.pythonanywhere.com
+(admin: `admin` / `admin123` · test card: `4242 4242 4242 4242`, any future date, any CVC)
+
+
 A Django site that sells programming courses. Every course is **locked**; after a
 successful **Stripe** payment it opens **for the buyer only**: one lesson video and a
 discussion (comments + replies) underneath it. The site is fully **Arabic (RTL) and
