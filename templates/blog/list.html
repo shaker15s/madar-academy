@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Journal" %}{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <h1 data-rise>{% translate "Journal" %}</h1>
+  </header>
+  <div class="wrap">
+    {% if page.object_list %}
+      <div class="posts">
+        {% for post in page.object_list %}
+          <a class="post-card{% if forloop.first and not page.has_previous %} post-card--lead{% endif %}" href="{{ post.get_absolute_url }}" data-rise style="--i: {{ forloop.counter0 }}">
+            {% if post.cover_url %}<img src="{{ post.cover_url }}" alt="" width="800" height="500" loading="lazy" decoding="async">{% endif %}
+            <div class="post-card__text">
+              <h2>{{ post.title }}</h2>
+              {% if forloop.first and not page.has_previous %}<p>{{ post.excerpt }}</p>{% endif %}
+              <span class="post-card__meta"><time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j F Y" }}</time> · {% blocktranslate with n=post.reading_minutes %}{{ n }} min read{% endblocktranslate %}</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+      {% if page.has_other_pages %}
+        <nav class="pager" aria-label="{% translate 'Pages' %}">
+          {% if page.has_previous %}<a class="btn btn--quiet btn--small" href="?page={{ page.previous_page_number }}">{% translate "Newer" %}</a>{% endif %}
+          {% if page.has_next %}<a class="btn btn--quiet btn--small" href="?page={{ page.next_page_number }}">{% translate "Older" %}</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <p class="empty">{% translate "No articles yet." %}</p>
+    {% endif %}
+  </div>
+{% endblock %}

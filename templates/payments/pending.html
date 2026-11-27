@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Payment processing" %}{% endblock %}
+{% block content %}
+  <section class="auth auth--single">
+    <div class="pass auth__card">
+      <h1>{% translate "Your payment is processing" %}</h1>
+      <p>{% translate "Stripe is still confirming the payment. The course unlocks by itself as soon as it's done — refresh in a moment." %}</p>
+      <a class="btn btn--block" href="{{ order.course.get_absolute_url }}">{% translate "Back to the course" %}</a>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% comment %} Django renders templates/403.html automatically for PermissionDenied. {% endcomment %}
+{% block title %}{% translate "Staff only" %}{% endblock %}
+{% block content %}
+  <section class="not-found">
+    <h1>403</h1>
+    <p>{% translate "This area is for the academy's staff." %}</p>
+    <a class="btn" href="{% url 'core:home' %}">{% translate "Back to the home page" %}</a>
+  </section>
+{% endblock %}

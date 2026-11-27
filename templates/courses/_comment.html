@@ -1,0 +1,47 @@
+{% load i18n %}
+{% comment %}
+  One comment and, for thread roots, its replies and reply form.
+  `is_reply` hides "Reply" on replies: answering a reply joins the same thread.
+{% endcomment %}
+<li class="comment" id="comment-{{ comment.pk }}">
+  <span class="avatar" style="--h: {% widthratio comment.author_id 1 53 %}" aria-hidden="true">{{ comment.author.username|first }}</span>
+  <div>
+    <div class="comment__body">
+      <div class="comment__head">
+        <strong>{{ comment.author.username }}</strong>
+        {% if comment.author.is_staff %}<span class="tag tag--accent">{% translate "Instructor" %}</span>{% endif %}
+        <time datetime="{{ comment.created_at|date:'c' }}">{% blocktranslate with when=comment.created_at|timesince %}{{ when }} ago{% endblocktranslate %}</time>
+      </div>
+      <p class="comment__text">{{ comment.body }}</p>
+      <div class="comment__actions">
+        {% if not is_reply %}
+          <button type="button" class="link-btn" data-reply-toggle aria-expanded="false" aria-controls="reply-{{ comment.pk }}">{% translate "Reply" %}</button>
+        {% endif %}
+        {% if comment.author_id == user.id or user.is_staff %}
+          <form method="post" action="{% url 'courses:comment_delete' course.slug comment.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="link-btn">{% translate "Delete" %}</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if not is_reply %}
+      <form id="reply-{{ comment.pk }}" class="composer composer--reply" method="post" action="{% url 'courses:comment' course.slug %}" hidden>
+        {% csrf_token %}
+        <input type="hidden" name="parent" value="{{ comment.pk }}">
+        <label class="visually-hidden" for="reply-body-{{ comment.pk }}">{% translate "Your reply" %}</label>
+        <textarea class="field" id="reply-body-{{ comment.pk }}" name="body" rows="2" maxlength="2000" required placeholder="{% blocktranslate with name=comment.author.username %}Reply to {{ name }}…{% endblocktranslate %}"></textarea>
+        <div class="composer__row">
+          <span></span>
+          <button class="btn btn--ink btn--small" type="submit">{% translate "Post reply" %}</button>
+        </div>
+      </form>
+      {% if comment.replies.all %}
+        <ul class="replies">
+          {% for reply in comment.replies.all %}{% include "courses/_comment.html" with comment=reply is_reply=True %}{% endfor %}
+        </ul>
+      {% endif %}
+    {% endif %}
+  </div>
+</li>

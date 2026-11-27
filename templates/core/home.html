@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% load i18n static icons %}
+{% block content %}
+
+  {# ===== 1. Hero: the academy's admission card beside photographs that slowly change ===== #}
+  <section class="hero">
+    <div class="pass hero__card">
+      <div class="hero__stripe" aria-hidden="true"></div>
+      <div class="hero__body">
+        <span class="hero__mark">{% include "partials/_mark.html" %}</span>
+        <h1>{% translate "Learn to code in your own language" %}</h1>
+        <a class="btn" href="#courses">{% translate "See the courses" %} {% icon "arrow-right" flip=True %}</a>
+      </div>
+      <div class="perforation" aria-hidden="true"></div>
+      <nav class="hero__links" aria-label="{% translate 'Quick links' %}">
+        {% if free_course %}<a href="{{ free_course.get_absolute_url }}">{% translate "Start with the free course" %}</a>{% endif %}
+        <a href="#try">{% translate "Try a line of code" %}</a>
+        <a href="{% url 'blog:list' %}">{% translate "Read the journal" %}</a>
+      </nav>
+    </div>
+    <div class="hero__photo crossfade" data-crossfade>
+      <img class="is-on" fetchpriority="high" src="{% static 'img/photos/man-laptop-home.jpg' %}" alt="{% translate 'A learner coding at his desk at home' %}" width="1600" height="1067">
+      <img src="{% static 'img/photos/men-learning-group.jpg' %}" alt="{% translate 'Two learners working through code together' %}" width="1600" height="1067" loading="lazy" decoding="async">
+      <img src="{% static 'img/photos/coding-coffee.jpg' %}" alt="{% translate 'Code on a screen next to a cup of coffee' %}" width="1600" height="1067" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  {# ===== 2. The courses, each one a pass ===== #}
+  <section class="section wrap" id="courses">
+    <div class="head">
+      <h2 data-rise>{% translate "Pick a course" %}</h2>
+    </div>
+    <div class="passes">
+      {% for course in courses %}
+        {% include "partials/_course_card.html" with course=course owned=course.owned i=forloop.counter0 %}
+      {% empty %}
+        <p class="empty">{% translate "New courses are on their way." %}</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  {# ===== 3. The live editor: pick a track, type your name, run it ===== #}
+  <section class="section wrap" id="try">
+    <form class="plate" data-plate aria-labelledby="try-title">
+      <div class="plate__text">
+        <h2 id="try-title" data-rise>{% translate "Write your first line" %}</h2>
+        <div class="tabs" role="tablist" aria-label="{% translate 'Track' %}">
+          <button type="button" role="tab" aria-selected="true" data-track="python">Python</button>
+          <button type="button" role="tab" aria-selected="false" data-track="web">HTML &amp; JS</button>
+          <button type="button" role="tab" aria-selected="false" data-track="data">pandas</button>
+        </div>
+        <div class="plate__name">
+          <label class="label" for="plate-name">{% translate "Your name" %}</label>
+          <input class="field" id="plate-name" data-plate-name maxlength="24" placeholder="{% translate 'Nour' %}" autocomplete="given-name">
+        </div>
+        <div class="plate__actions">
+          <button class="btn btn--ink" type="button" data-plate-run>{% icon "play" %}{% translate "Run" %}</button>
+          <a class="btn btn--quiet" data-plate-course href="{{ track_courses.python.get_absolute_url|default:'#courses' }}">{% translate "Open the course" %}</a>
+        </div>
+      </div>
+
+      {# A real editor fragment: code font, line numbers, always left-to-right. #}
+      <div class="editor" data-rise style="--i: 2">
+        <div class="editor__bar">{% icon "code-2" %}<span class="editor__file" data-plate-file>expenses.py</span></div>
+        <pre class="editor__code" data-plate-code aria-live="polite"></pre>
+        <div class="editor__out">
+          <div class="editor__out-label">{% icon "terminal" %} {% translate "Output" %}</div>
+          <div class="editor__out-text" data-plate-output aria-live="polite"></div>
+        </div>
+      </div>
+
+      {# Each track's snippet. {name} is replaced by what the visitor types. #}
+      <template data-track="python">
+        <span data-file>expenses.py</span>
+        <span data-href>{{ track_courses.python.get_absolute_url|default:'#courses' }}</span>
+        <span data-code># Lesson 1: your first expense tracker
+name = "{name}"
+expenses = [120, 45, 80]
+total = sum(expenses)
+print(f"{name}: {total} EGP")</span>
+        <span data-output>{name}: 245 EGP</span>
+      </template>
+      <template data-track="web">
+        <span data-file>index.html</span>
+        <span data-href>{{ track_courses.web.get_absolute_url|default:'#courses' }}</span>
+        <span data-code>&lt;!-- Lesson 1: a page that speaks Arabic --&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+  &lt;h1&gt;أهلًا يا {name}&lt;/h1&gt;
+  &lt;script&gt;
+    console.log("Hello, {name}");
+  &lt;/script&gt;
+&lt;/html&gt;</span>
+        <span data-output>Hello, {name}</span>
+      </template>
+      <template data-track="data">
+        <span data-file>analysis.py</span>
+        <span data-href>{{ track_courses.data.get_absolute_url|default:'#courses' }}</span>
+        <span data-code># Lesson 1: from a CSV file to an answer
+import pandas as pd
+df = pd.read_csv("{name}_expenses.csv")
+print(df.groupby("category")["amount"].sum())</span>
+        <span data-output>category
+food         1240
+rent         3500
+transport     380
+Name: amount, dtype: int64</span>
+      </template>
+    </form>
+  </section>
+
+  {# ===== 4. The journey, from choosing to building — a row you can drag ===== #}
+  <section class="section wrap" aria-labelledby="journey-title">
+    <div class="journey__top">
+      <h2 id="journey-title" data-rise>{% translate "From choosing to building" %}</h2>
+      <div class="journey__btns">
+        <button type="button" data-journey-step="-1" aria-label="{% translate 'Back' %}">{% icon "arrow-left" flip=True %}</button>
+        <button type="button" data-journey-step="1" aria-label="{% translate 'Next' %}">{% icon "arrow-right" flip=True %}</button>
+      </div>
+    </div>
+    <div class="journey__bar" aria-hidden="true"><span data-journey-bar></span></div>
+    <div class="journey__row" data-journey tabindex="0" aria-label="{% translate 'How a course works' %}">
+      <article class="moment" style="--drop: 40px">
+        <h3>{% translate "You pick one course" %}</h3>
+        <img src="{% static 'img/photos/men-learning-group.jpg' %}" alt="" width="600" height="750" loading="lazy" decoding="async">
+      </article>
+      <article class="moment" style="--drop: 120px">
+        <h3>{% translate "You pay once" %}</h3>
+        <img src="{% static 'img/photos/man-laptop-outdoors.jpg' %}" alt="" width="600" height="750" loading="lazy" decoding="async">
+      </article>
+      <article class="moment" style="--drop: 72px">
+        <h3>{% translate "It opens at once" %}</h3>
+        <img src="{% static 'img/photos/man-night-study.jpg' %}" alt="" width="600" height="750" loading="lazy" decoding="async">
+      </article>
+      <article class="moment" style="--drop: 140px">
+        <h3>{% translate "You watch the lesson" %}</h3>
+        <img src="{% static 'img/photos/code-laptop-workspace.jpg' %}" alt="" width="600" height="750" loading="lazy" decoding="async">
+      </article>
+      <article class="moment" style="--drop: 56px">
+        <h3>{% translate "You ask under the video" %}</h3>
+        <img src="{% static 'img/photos/coding-coffee.jpg' %}" alt="" width="600" height="750" loading="lazy" decoding="async">
+      </article>
+      <article class="moment" style="--drop: 104px">
+        <h3>{% translate "You build the thing" %}</h3>
+        <img src="{% static 'img/photos/circuit-board.jpg' %}" alt="" width="600" height="750" loading="lazy" decoding="async">
+      </article>
+    </div>
+  </section>
+
+  {# ===== 5. The journal: notes that fold into spines as you scroll ===== #}
+  {% if posts %}
+    <section class="section wrap journal" data-deck-section aria-labelledby="journal-title">
+      <div class="journal__stage">
+        <h2 id="journal-title">{% translate "From the journal" %}</h2>
+        <div class="deck">
+          {% for post in posts %}
+            <a class="note" href="{{ post.get_absolute_url }}">
+              <h3>{{ post.title }}</h3>
+              <span class="note__foot">
+                <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j F Y" }}</time>
+                <span>{% translate "Read" %} · {% blocktranslate with n=post.reading_minutes %}{{ n }} min read{% endblocktranslate %}</span>
+              </span>
+            </a>
+          {% endfor %}
+        </div>
+        <p class="journal__foot">
+          <span class="num">{% blocktranslate with n=post_count %}{{ n }} articles{% endblocktranslate %}</span>
+          <a href="{% url 'blog:list' %}">{% translate "Open the journal" %}</a>
+        </p>
+      </div>
+    </section>
+  {% endif %}
+
+  {# ===== 6. Questions people ask first, beside a tall photograph ===== #}
+  <section class="section wrap" aria-labelledby="faq-title">
+    <div class="faq">
+      <div>
+        <h2 id="faq-title" data-rise>{% translate "Before you buy" %}</h2>
+        <ul class="faq__facts">
+          <li>{% icon "credit-card" %}{% translate "Card payments through Stripe, in US dollars" %}</li>
+          <li>{% icon "lock-open" %}{% translate "The course opens the moment payment succeeds" %}</li>
+          <li>{% icon "globe" %}{% translate "Every page in Arabic and English" %}</li>
+        </ul>
+        <details>
+          <summary>{% translate "Do I need any experience?" %}{% icon "chevron-down" %}</summary>
+          <p>{% translate "Not for the beginner courses. Each course page says its level and what you should know first." %}</p>
+        </details>
+        <details>
+          <summary>{% translate "Who can see the course after I buy it?" %}{% icon "chevron-down" %}</summary>
+          <p>{% translate "Only you. The video and the discussion are tied to your account; the course page stays public so others can decide." %}</p>
+        </details>
+        <details>
+          <summary>{% translate "What if the payment is still processing?" %}{% icon "chevron-down" %}</summary>
+          <p>{% translate "Stripe tells us when it settles and the course unlocks by itself. You don't need to do anything else." %}</p>
+        </details>
+        {% if free_course %}
+          <details>
+            <summary>{% translate "Is there a free course?" %}{% icon "chevron-down" %}</summary>
+            <p>{% blocktranslate with title=free_course.title %}Yes: {{ title }} is free. Enrol with one click and see how a Madar course works.{% endblocktranslate %}</p>
+          </details>
+        {% endif %}
+        <details>
+          <summary>{% translate "Can I ask questions?" %}{% icon "chevron-down" %}</summary>
+          <p>{% translate "Under every video there is a discussion for that course's students. The instructor answers there." %}</p>
+        </details>
+        <a class="btn btn--ink faq__cta" href="{% url 'courses:list' %}">{% translate "Browse all courses" %}</a>
+      </div>
+      <div class="faq__photos">
+        <img class="tall" src="{% static 'img/photos/cairo-nile-towers.jpg' %}" alt="{% translate 'Cairo at dusk, towers along the Nile' %}" width="900" height="1200" loading="lazy" decoding="async">
+        <img class="small" src="{% static 'img/photos/typing-hands-dark.jpg' %}" alt="{% translate 'Hands typing on a keyboard in a dark room' %}" width="400" height="400" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  {# ===== 7. The reply card: start with the free course (only if one exists) ===== #}
+  {% if free_course %}
+  <section class="section">
+    <div class="cta">
+      <div class="cta__side">
+        {# The page's one moving picture: a muted loop, still under reduced motion (JS pauses it). #}
+        <video class="cta__video" src="{% static 'video/man-coding.mp4' %}" poster="{% static 'img/photos/man-night-study.jpg' %}" autoplay muted loop playsinline preload="none" aria-hidden="true" data-loop></video>
+      </div>
+      <div class="cta__card">
+        <h2>{% translate "Your first pass is free" %}</h2>
+        <p class="cta__facts">{{ free_course.title }} · {% blocktranslate with m=free_course.duration_minutes %}{{ m }} min{% endblocktranslate %}</p>
+        <a class="btn btn--ink btn--block" href="{{ free_course.get_absolute_url }}">{% translate "Start the free course" %}</a>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+{% endblock %}

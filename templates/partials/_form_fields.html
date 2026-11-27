@@ -1,0 +1,18 @@
+{% comment %}
+  Every field of `form`: label, input, help text, errors. Checkboxes sit inline.
+  Inputs are styled by `.form` in app.css, so Django's built-in forms need no widget tweaks.
+{% endcomment %}
+{% if form.non_field_errors %}<ul class="errors" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}
+{% for field in form.visible_fields %}
+  {% if field.widget_type == "checkbox" %}
+    <div class="form-row--check">{{ field }}<label for="{{ field.id_for_label }}">{{ field.label }}</label></div>
+  {% else %}
+    <div>
+      <label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
+      {% if field.errors %}<ul class="errors" role="alert">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  {% endif %}
+{% endfor %}

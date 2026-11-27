@@ -1,0 +1,33 @@
+{% load i18n icons %}
+{% comment %}
+  A course as an admission pass: photo and title above the tear line,
+  the price on the stub below it. Inputs: `course`, `owned` (bool), `i` (stagger).
+{% endcomment %}
+<a class="pass course-pass" href="{{ course.get_absolute_url }}" data-rise style="--i: {{ i|default:0 }}">
+  <div class="course-pass__photo">
+    <img src="{{ course.cover_url }}" alt="" width="640" height="400" loading="lazy" decoding="async">
+    <span class="course-pass__state tag{% if owned %} tag--accent{% endif %}">
+      {% if owned %}{% icon "lock-open" %}{% translate "Yours" %}
+      {% else %}{% icon "lock" %}{% translate "Locked" %}{% endif %}
+    </span>
+  </div>
+  <div class="course-pass__body">
+    <div class="course-pass__meta">
+      <span class="tag">{{ course.get_track_display }}</span>
+      <span class="tag">{{ course.get_level_display }}</span>
+      <span class="tag num">{% blocktranslate with m=course.duration_minutes %}{{ m }} min{% endblocktranslate %}</span>
+    </div>
+    <h3>{{ course.title }}</h3>
+  </div>
+  <div class="perforation" aria-hidden="true"></div>
+  <div class="course-pass__stub">
+    <span>{{ course.instructor }}</span>
+    {% if owned %}
+      <span class="course-pass__price">{% translate "Open" %}</span>
+    {% elif course.is_free %}
+      <span class="course-pass__price">{% translate "Free" %}</span>
+    {% else %}
+      <span class="course-pass__price num">${{ course.price|floatformat:"-2" }}</span>
+    {% endif %}
+  </div>
+</a>

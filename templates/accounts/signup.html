@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Create an account" %}{% endblock %}
+{% block content %}
+  <section class="auth">
+    <div class="pass auth__card">
+      <h1>{% translate "Create your account" %}</h1>
+      <form method="post" class="form" novalidate>
+        {% csrf_token %}
+        {% include "partials/_form_fields.html" %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn--block" type="submit">{% translate "Create account" %}</button>
+      </form>
+      <p>{% translate "Already a student?" %} <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Sign in" %}</a></p>
+    </div>
+    <img class="auth__photo" src="{% static 'img/photos/man-laptop-outdoors.jpg' %}" alt="" width="1600" height="1067">
+  </section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% load i18n %}
+{% if messages %}
+  <div class="messages" role="status" aria-live="polite">
+    {% for message in messages %}
+      <div class="message{% if message.tags == 'error' %} message--error{% endif %}" data-message>
+        <span>{{ message }}</span>
+        <button type="button" aria-label="{% translate 'Dismiss' %}">×</button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

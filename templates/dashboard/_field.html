@@ -1,0 +1,7 @@
+{% comment %} One labelled form field with help text and errors. {% endcomment %}
+<div>
+  <label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+  {% if field.errors %}<ul class="errors" role="alert">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+</div>

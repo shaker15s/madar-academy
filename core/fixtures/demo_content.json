@@ -1,0 +1,251 @@
+{
+  "courses": [
+    {
+      "slug": "python-from-zero",
+      "title_en": "Python From Zero: Build an Expense Tracker",
+      "title_ar": "بايثون من الصفر: ابنِ مُتتبّع مصروفات",
+      "tagline_en": "Learn variables, loops and files by building a tracker you will really use.",
+      "tagline_ar": "تعلّم المتغيرات والحلقات والملفات وأنت تبني أداة ستستخدمها فعلًا.",
+      "description_en": "You start with an empty file and finish with a command-line expense tracker. It reads what you spend, saves it to a CSV file, and prints a monthly total grouped by category. Along the way you meet variables, strings, lists, dictionaries, functions, loops, reading and writing files, and how to read the error messages Python gives you.\n\nIt is for people who have never written code, or who watched tutorials but never finished anything. You need a laptop and about three hours in total. No maths beyond adding and dividing.",
+      "description_ar": "تبدأ بملف فارغ وتنتهي بأداة تتبّع مصروفات تعمل من سطر الأوامر: تسجّل ما أنفقته، وتحفظه في ملف CSV، وتطبع لك إجمالي الشهر موزّعًا على البنود. وفي الطريق تتعرّف على المتغيرات والنصوص والقوائم والقواميس والدوال والحلقات وقراءة الملفات وكتابتها، وتتعلّم كيف تقرأ رسائل الخطأ التي تعرضها بايثون.\n\nالدورة موجّهة لمن لم يكتب كودًا من قبل، أو شاهد شروحات كثيرة ولم يُكمل مشروعًا واحدًا. كل ما تحتاجه حاسوب محمول وقرابة ثلاث ساعات إجمالًا، ولا تحتاج رياضيات تتجاوز الجمع والقسمة.",
+      "outline_en": [
+        "Install Python and run your first script",
+        "Variables, numbers and text: logging one expense",
+        "Lists, dictionaries and loops: many expenses at once",
+        "Functions and files: saving to CSV",
+        "Monthly report and reading your own errors"
+      ],
+      "outline_ar": [
+        "تثبيت بايثون وتشغيل أول سكربت",
+        "المتغيرات والأرقام والنصوص: تسجيل مصروف واحد",
+        "القوائم والقواميس والحلقات: عدة مصروفات دفعة واحدة",
+        "الدوال والملفات: الحفظ في ملف CSV",
+        "تقرير الشهر وقراءة أخطائك بنفسك"
+      ],
+      "instructor": "Nour El-Din Hassan",
+      "level": "beginner",
+      "duration_minutes": 90,
+      "price": 29,
+      "cover_hint": "python"
+    },
+    {
+      "slug": "modern-web-first-page",
+      "title_en": "Modern Web: Build a Real Landing Page",
+      "title_ar": "الويب الحديث: ابنِ صفحة هبوط حقيقية",
+      "tagline_en": "HTML, CSS and JavaScript on one page, responsive and ready to publish.",
+      "tagline_ar": "HTML وCSS وJavaScript في صفحة واحدة، متجاوبة وجاهزة للنشر.",
+      "description_en": "You build a one-page site for a made-up local business, from a blank folder to something you can send to a friend as a link. You write semantic HTML, lay it out with flexbox and grid, make it work on a phone, add a working contact form check and a mobile menu in plain JavaScript, and finish with a quick accessibility pass.\n\nIt suits beginners who know what a browser is but have never opened DevTools, and self-taught developers whose pages fall apart on small screens. Only a text editor and a browser are needed.",
+      "description_ar": "ستبني موقعًا من صفحة واحدة لنشاط تجاري محلي افتراضي، من مجلد فارغ إلى رابط يمكنك إرساله لصديق. تكتب HTML دلاليًا، وترتّبه بـ flexbox وgrid، وتجعله يعمل على الهاتف، ثم تضيف قائمة جوال وفحصًا لنموذج التواصل بجافاسكربت خالصة، وتختم بمراجعة سريعة لإتاحة الصفحة لذوي الاحتياجات.\n\nمناسبة للمبتدئ الذي يعرف المتصفح لكنه لم يفتح أدوات المطوّر من قبل، وللمتعلّم الذاتي الذي تنهار صفحاته على الشاشات الصغيرة. يكفيك محرّر نصوص ومتصفح.",
+      "outline_en": [
+        "How a page is structured: semantic HTML",
+        "Styling with CSS: type, colour and spacing",
+        "Layout with flexbox and grid",
+        "Responsive design and a mobile menu with JavaScript",
+        "Accessibility checks and publishing the page"
+      ],
+      "outline_ar": [
+        "بنية الصفحة: HTML الدلالي",
+        "التنسيق بـ CSS: الخطوط والألوان والمسافات",
+        "التخطيط بـ flexbox وgrid",
+        "التجاوب مع الشاشات وقائمة الجوال بجافاسكربت",
+        "فحص الإتاحة ونشر الصفحة"
+      ],
+      "instructor": "Mariam Fouad",
+      "level": "beginner",
+      "duration_minutes": 85,
+      "price": 39,
+      "cover_hint": "web"
+    },
+    {
+      "slug": "data-analysis-pandas",
+      "title_en": "Data Analysis With pandas: From CSV to Answers",
+      "title_ar": "تحليل البيانات بمكتبة pandas: من ملف CSV إلى إجابات",
+      "tagline_en": "Clean a messy sales file and answer real questions with a few lines of pandas.",
+      "tagline_ar": "نظّف ملف مبيعات فوضويًا وأجب عن أسئلة حقيقية بسطور قليلة من pandas.",
+      "description_en": "You work on one realistic dataset, a messy export of monthly sales with duplicate rows, missing values and dates stored as text. You load it with pandas, fix the types, handle the gaps, then use filtering, groupby and merge to answer questions like which product grew fastest and which month was weakest. You finish by drawing two simple charts.\n\nIt is for people who already know basic Python (variables, loops, functions) and want to move from spreadsheets to code. Students who need to analyse lab or survey data will find it directly useful.",
+      "description_ar": "تعمل على مجموعة بيانات واحدة واقعية: تصدير فوضوي لمبيعات شهرية فيه صفوف مكررة وقيم ناقصة وتواريخ مخزّنة كنصوص. تحمّلها بـ pandas، وتصلح أنواع الأعمدة، وتتعامل مع القيم الناقصة، ثم تستخدم التصفية وgroupby وmerge لتجيب عن أسئلة مثل: أي منتج نما أسرع؟ وأي شهر كان الأضعف؟ وتنتهي برسمين بيانيين بسيطين.\n\nالدورة لمن يعرف أساسيات بايثون (المتغيرات والحلقات والدوال) ويريد الانتقال من جداول البيانات إلى الكود. وستفيد طلاب الجامعة الذين يحتاجون تحليل بيانات تجارب معملية أو استبيانات.",
+      "outline_en": [
+        "Loading data and first look: head, info, describe",
+        "Fixing types, dates and missing values",
+        "Filtering and selecting with loc and boolean masks",
+        "groupby and merge: answering business questions",
+        "Two charts and exporting a clean result"
+      ],
+      "outline_ar": [
+        "تحميل البيانات والنظرة الأولى: head وinfo وdescribe",
+        "إصلاح الأنواع والتواريخ والقيم الناقصة",
+        "التصفية والاختيار بـ loc والأقنعة المنطقية",
+        "groupby وmerge: الإجابة عن أسئلة العمل",
+        "رسمان بيانيان وتصدير نتيجة نظيفة"
+      ],
+      "instructor": "Karim Salah",
+      "level": "intermediate",
+      "duration_minutes": 80,
+      "price": 49,
+      "cover_hint": "data"
+    },
+    {
+      "slug": "git-and-command-line",
+      "title_en": "Git and the Command Line, Without Fear",
+      "title_ar": "Git وسطر الأوامر بلا خوف",
+      "tagline_en": "The free starter course: move around the terminal and save your work safely.",
+      "tagline_ar": "الدورة المجانية للبداية: تحرّك في الطرفية واحفظ عملك بأمان.",
+      "description_en": "You learn the dozen terminal commands you will use every day, then Git on a small project: init, add, commit, branch, merge, and how to undo a mistake without panic. You also push your project to a remote repository and resolve one deliberately planted merge conflict.\n\nTake it before any other course here. It is for anyone who has copied a folder called final_v3_REAL and wanted a better way.",
+      "description_ar": "تتعلّم أوامر الطرفية الاثني عشر التي ستستخدمها يوميًا، ثم Git على مشروع صغير: init وadd وcommit وbranch وmerge، وكيف تتراجع عن خطأ بهدوء. كما ترفع مشروعك إلى مستودع بعيد، وتحلّ تعارضًا واحدًا زرعناه عمدًا لتتدرّب عليه.\n\nننصح بها قبل أي دورة أخرى هنا. وهي لكل من نسخ مجلدًا وسمّاه final_v3_REAL وتمنّى لو كانت هناك طريقة أفضل.",
+      "outline_en": [
+        "Moving around the terminal: cd, ls, mkdir, cat",
+        "Your first repository: init, status, add, commit",
+        "Reading history and undoing mistakes safely",
+        "Branches and merging",
+        "Remotes, push and resolving a conflict"
+      ],
+      "outline_ar": [
+        "التنقل في الطرفية: cd وls وmkdir وcat",
+        "أول مستودع لك: init وstatus وadd وcommit",
+        "قراءة التاريخ والتراجع عن الأخطاء بأمان",
+        "الفروع والدمج",
+        "المستودعات البعيدة وpush وحلّ التعارض"
+      ],
+      "instructor": "Youssef Adel",
+      "level": "beginner",
+      "duration_minutes": 45,
+      "price": 0,
+      "cover_hint": "git"
+    },
+    {
+      "slug": "flutter-first-app",
+      "title_en": "Flutter: Your First Mobile App",
+      "title_ar": "Flutter: تطبيقك الأول على الموبايل",
+      "tagline_en": "Build a habit-tracking app for Android and iOS from one Dart codebase.",
+      "tagline_ar": "ابنِ تطبيق متابعة عادات لأندرويد وiOS من قاعدة كود واحدة بلغة Dart.",
+      "description_en": "You build a small habit tracker: a list of habits, a tap to mark today as done, and a streak counter that survives closing the app. You learn Dart basics, how widgets compose into screens, stateful versus stateless widgets, navigation between two screens, and saving data on the device.\n\nYou should be comfortable with any programming language's basics. You need Flutter installed (the first lesson walks through it) and an emulator or a phone. Expect the setup to take the longest.",
+      "description_ar": "تبني تطبيقًا صغيرًا لمتابعة العادات: قائمة عادات، ولمسة لتسجيل اليوم كمنجز، وعدّاد أيام متتالية يبقى محفوظًا بعد إغلاق التطبيق. تتعلّم أساسيات Dart، وكيف تتركّب الـ widgets لتصنع الشاشات، والفرق بين widget ثابتة وأخرى تتغيّر حالتها، والتنقل بين شاشتين، وحفظ البيانات على الجهاز.\n\nيلزمك إلمام بأساسيات أي لغة برمجة. وتحتاج تثبيت Flutter (الدرس الأول يشرحه خطوة بخطوة) ومحاكيًا أو هاتفًا حقيقيًا. توقّع أن يستغرق الإعداد الوقت الأطول.",
+      "outline_en": [
+        "Setting up Flutter and running the starter app",
+        "Dart essentials: types, functions, classes",
+        "Widgets and layout: building the habit list screen",
+        "State: marking a habit done and counting streaks",
+        "Navigation and saving data on the device"
+      ],
+      "outline_ar": [
+        "إعداد Flutter وتشغيل التطبيق التجريبي",
+        "أساسيات Dart: الأنواع والدوال والكلاسات",
+        "الـ widgets والتخطيط: بناء شاشة قائمة العادات",
+        "الحالة: تسجيل عادة منجزة وحساب الأيام المتتالية",
+        "التنقل وحفظ البيانات على الجهاز"
+      ],
+      "instructor": "Hala Mostafa",
+      "level": "intermediate",
+      "duration_minutes": 90,
+      "price": 59,
+      "cover_hint": "mobile"
+    },
+    {
+      "slug": "ux-ui-for-developers",
+      "title_en": "UI/UX for Developers: Design Screens That Do Not Look Like Defaults",
+      "title_ar": "UI/UX للمبرمجين: صمّم شاشات لا تبدو كالإعدادات الافتراضية",
+      "tagline_en": "Spacing, type, colour and flow, explained as rules a developer can apply.",
+      "tagline_ar": "المسافات والخطوط والألوان وتدفّق الشاشات، مشروحة كقواعد يطبّقها المبرمج.",
+      "description_en": "You take one ugly sign-up screen and fix it step by step: a spacing scale, a type scale, a small colour palette with enough contrast, clearer buttons and error states, and a better order of fields. Then you design a second screen from scratch using the same rules and test it on two people.\n\nIt is for developers who ship working features that look unfinished, and for designers who want to understand what is easy or hard to build. No drawing skills needed.",
+      "description_ar": "تأخذ شاشة تسجيل قبيحة وتصلحها خطوة بخطوة: سلّم للمسافات، وسلّم للخطوط، ولوحة ألوان صغيرة بتباين كافٍ، وأزرارًا وحالات خطأ أوضح، وترتيبًا أفضل للحقول. ثم تصمّم شاشة ثانية من الصفر بالقواعد نفسها وتختبرها على شخصين.\n\nمناسبة للمبرمج الذي تعمل ميزاته لكن شكلها يبدو غير مكتمل، وللمصمم الذي يريد أن يفهم ما هو سهل أو صعب في التنفيذ. لا تحتاج مهارة رسم.",
+      "outline_en": [
+        "Why screens look amateur: a short audit",
+        "Spacing and alignment on a 4 or 8 point grid",
+        "Type scale, colour and contrast",
+        "Forms, buttons and error states",
+        "Testing a screen with two real people"
+      ],
+      "outline_ar": [
+        "لماذا تبدو الشاشات هاوية: مراجعة سريعة",
+        "المسافات والمحاذاة على شبكة 4 أو 8 نقاط",
+        "سلّم الخطوط والألوان والتباين",
+        "النماذج والأزرار وحالات الخطأ",
+        "اختبار الشاشة مع شخصين حقيقيين"
+      ],
+      "instructor": "Dina Samir",
+      "level": "beginner",
+      "duration_minutes": 60,
+      "price": 35,
+      "cover_hint": "uiux"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "how-to-read-a-python-traceback",
+      "title_en": "How to Read a Python Traceback Without Panicking",
+      "title_ar": "كيف تقرأ رسالة الخطأ في بايثون دون أن تتوتر",
+      "excerpt_en": "A traceback is a map, not an insult. Start at the last line, then walk upward to the line of your own code.",
+      "excerpt_ar": "رسالة الخطأ خريطة وليست إهانة. ابدأ من آخر سطر، ثم اصعد إلى السطر الذي كتبتَه أنت.",
+      "days_ago": 4,
+      "sources": [
+        "https://docs.python.org/3/tutorial/errors.html",
+        "https://docs.python.org/3/library/exceptions.html",
+        "https://docs.python.org/3/library/traceback.html"
+      ],
+      "body_en": "The first time Python prints a wall of red text, most beginners close the window. That wall is called a traceback, and it is the most useful thing Python will ever give you. It tells you what went wrong, where, and how the program got there. You only need to know in which order to read it.\n\nHere is a small program with a bug:\n\ndef average(items):\n    total = sum(items)\n    return total / len(items)\n\nprices = []\nprint(average(prices))\n\nRun it and Python prints something like this:\n\nTraceback (most recent call last):\n  File \"app.py\", line 6, in <module>\n    print(average(prices))\n  File \"app.py\", line 3, in average\n    return total / len(items)\nZeroDivisionError: division by zero\n\nRead it from the bottom. The last line is the exception type (ZeroDivisionError) followed by a message in plain words. That is the what. Do not skip it: half of all bugs are solved by reading this line slowly and literally. Here, we divided by zero, and the only division in sight is total / len(items), so len(items) must be 0.\n\nNow go one frame up. Each pair of lines is a frame: a file name, a line number, the function name, and the actual line of code. The header says \"most recent call last\", so the frames are in the order they were called, and the bottom frame is where the exception was raised. The top frame is where the journey started, in our case the module itself on line 6, which called average. The bottom frame, line 3 in average, is where it blew up.\n\nSo the question becomes: why was items empty? The bottom frame only shows the symptom. The cause is often one frame higher, in the code that passed the empty list. Here that is prices = [] on line 5. The fix is a decision, not a trick: either never call average with an empty list, or decide what an empty list means and handle it.\n\ndef average(items):\n    if not items:\n        return 0\n    return sum(items) / len(items)\n\nA few other messages worth recognising on sight. NameError: name 'total' is not defined usually means a typo or a variable used outside the function where it was created. TypeError: can only concatenate str (not \"int\") to str means you tried to join text and a number with +; convert with str() or use an f-string. KeyError: 'price' means the dictionary has no such key; print the dictionary and look at the real keys. IndexError: list index out of range means you asked for a position the list does not have. The official list of built-in exceptions in the Python documentation explains what each one means.\n\nThree habits make this faster. First, copy the last line into a search engine together with the word Python, but only after you have tried to understand it yourself. Second, read your own file names first; frames that point inside Python's standard library or a package are usually reporting a consequence of what you passed in, so keep going up until you reach your code. Third, when the traceback is long, do not read all of it: the last line and the last frame that mentions your own file are enough about nine times out of ten.\n\nRecent versions of Python also help you more. Since Python 3.10, many NameError and AttributeError messages include a suggestion such as \"Did you mean: 'total'?\", and since 3.11 the traceback draws carets under the exact part of the line that failed. If you are on an older version, upgrading is a free improvement to your daily life.\n\nOne last thing: errors you handle on purpose use try and except, and the Python tutorial chapter on errors and exceptions shows how. Do not wrap your whole program in a bare except to hide the red text. You would be throwing away the map right when you need it.",
+      "body_ar": "أول مرة تطبع فيها بايثون جدارًا من النص الأحمر، يغلق معظم المبتدئين النافذة. هذا الجدار اسمه traceback، وهو أنفع ما ستقدّمه لك بايثون. فهو يخبرك ماذا حدث، وأين، وكيف وصل البرنامج إلى هناك. كل ما عليك أن تعرف بأي ترتيب تقرؤه.\n\nإليك برنامجًا صغيرًا فيه خطأ:\n\ndef average(items):\n    total = sum(items)\n    return total / len(items)\n\nprices = []\nprint(average(prices))\n\nشغّله فتطبع بايثون شيئًا قريبًا من هذا:\n\nTraceback (most recent call last):\n  File \"app.py\", line 6, in <module>\n    print(average(prices))\n  File \"app.py\", line 3, in average\n    return total / len(items)\nZeroDivisionError: division by zero\n\nاقرأ من الأسفل. آخر سطر يحمل نوع الاستثناء (ZeroDivisionError) ثم رسالة بكلمات واضحة. هذا هو «ماذا». لا تتجاوزه، فنصف الأخطاء تنحلّ بقراءة هذا السطر ببطء وحرفيًا. هنا قسمنا على صفر، والقسمة الوحيدة أمامنا هي total / len(items)، إذن len(items) تساوي 0.\n\nالآن اصعد إطارًا واحدًا. كل سطرين معًا يمثّلان إطارًا (frame): اسم الملف، ورقم السطر، واسم الدالة، ثم السطر نفسه. عنوان الرسالة يقول «most recent call last»، أي أن الإطارات مرتبة بحسب استدعائها، وأن الإطار الأخير هو الموضع الذي وقع فيه الاستثناء. أما الأول فهو بداية الرحلة؛ عندنا هو الوحدة نفسها عند السطر 6 التي استدعت average، والأخير هو السطر 3 داخل average حيث وقع الانفجار.\n\nفيصبح السؤال: لماذا كانت items فارغة؟ الإطار الأخير يُريك العَرَض فقط، أما السبب فغالبًا في الإطار الذي فوقه، أي الكود الذي مرّر القائمة الفارغة. وهنا هو prices = [] في السطر 5. والحل قرار وليس خدعة: إما ألا نستدعي average بقائمة فارغة، أو نقرّر ماذا تعني القائمة الفارغة ونتعامل معها.\n\ndef average(items):\n    if not items:\n        return 0\n    return sum(items) / len(items)\n\nوهناك رسائل أخرى تستحق أن تتعرّف عليها من أول نظرة. NameError: name 'total' is not defined تعني غالبًا خطأ إملائيًا في الاسم، أو استخدام متغيّر خارج الدالة التي أُنشئ فيها. وTypeError: can only concatenate str (not \"int\") to str تعني أنك حاولت جمع نص مع رقم بعلامة +؛ حوّل الرقم بـ str() أو استخدم f-string. وKeyError: 'price' تعني أن القاموس لا يحتوي هذا المفتاح، فاطبع القاموس وانظر مفاتيحه الفعلية. وIndexError: list index out of range تعني أنك طلبت موضعًا غير موجود في القائمة. وقائمة الاستثناءات المدمجة في توثيق بايثون الرسمي تشرح معنى كل واحد منها.\n\nثلاث عادات تسرّع الأمر. الأولى: انسخ آخر سطر في محرك البحث مع كلمة Python، لكن بعد أن تحاول فهمه بنفسك. الثانية: ابحث أولًا عن أسماء ملفاتك أنت؛ الإطارات التي تشير إلى مكتبة بايثون القياسية أو إلى حزمة خارجية غالبًا تُبلغ عن نتيجة لما مرّرته أنت، فاصعد حتى تصل إلى كودك. الثالثة: إن كان الـ traceback طويلًا فلا تقرأه كله، فآخر سطر وآخر إطار يذكر ملفّك يكفيان في تسع حالات من عشر.\n\nوالإصدارات الحديثة من بايثون تساعدك أكثر. منذ بايثون 3.10 تتضمّن كثير من رسائل NameError وAttributeError اقتراحًا مثل «Did you mean: 'total'?»، ومنذ 3.11 يرسم الـ traceback علامات ^ تحت الجزء الدقيق من السطر الذي فشل. فإن كنت على إصدار أقدم فالترقية تحسين مجاني لحياتك اليومية.\n\nوأخيرًا: الأخطاء التي تتعامل معها عن قصد تستخدم try وexcept، وفصل الأخطاء والاستثناءات في دليل بايثون التعليمي يشرح طريقتها. لكن لا تُغلّف برنامجك كله بـ except عامّة لتخفي النص الأحمر، فهذا يعني أنك ترمي الخريطة في اللحظة التي تحتاجها فيها."
+    },
+    {
+      "slug": "git-commit-habits-that-save-you",
+      "title_en": "Five Git Commit Habits That Will Save You Later",
+      "title_ar": "خمس عادات في commit تنقذك لاحقًا",
+      "excerpt_en": "Small commits, honest messages and a quick look at the diff before you save. These habits take a week to form and pay back for years.",
+      "excerpt_ar": "commits صغيرة، ورسائل صادقة، ونظرة سريعة على الفروقات قبل الحفظ. عادات تتكوّن في أسبوع وتفيدك سنوات.",
+      "days_ago": 9,
+      "sources": [
+        "https://git-scm.com/docs/git-commit",
+        "https://git-scm.com/docs/git-add",
+        "https://git-scm.com/docs/git-diff",
+        "https://git-scm.com/docs/git-restore",
+        "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project"
+      ],
+      "body_en": "Git does not care how you commit. It will happily store a commit called \"stuff\" containing forty unrelated changes. The problem arrives three weeks later, when something is broken and the history cannot tell you why. These five habits cost almost nothing and make your history useful.\n\n1. Commit one idea at a time. A commit should be something you can explain in one sentence: \"validate empty email on sign-up\". If you need the word \"and\" to describe it, it is probably two commits. Small commits are easy to review, easy to revert, and easy to find when you are hunting a bug.\n\n2. Look before you stage. Run git status and git diff before git add. The diff shows you the debug print you forgot, the file you did not mean to touch, and the password you pasted while testing. The git-diff documentation also describes git diff --staged, which shows exactly what the next commit will contain. Make this your last look before committing.\n\n3. Stage in pieces when you must. You edited one file for two reasons? git add -p (patch mode) lets you go through each changed chunk and answer y or n. The git-add manual documents it. It is the simplest way to turn a messy afternoon into two clean commits.\n\ngit add -p\ngit diff --staged\ngit commit -m \"Validate empty email on sign-up\"\n\n4. Write messages for the person who will read them. That person is you in a month, tired, and looking for a bug. The Pro Git book gives a convention that is widely followed: a short subject line (around 50 characters), then a blank line, then, only when needed, a body explaining why the change was made. The diff already shows what changed, so spend your words on why. Many teams write the subject in the imperative: \"Fix\", \"Add\", \"Remove\", as if giving an order to the code. Avoid messages like \"update\", \"fix bug\" or \"final\". Compare these two:\n\nBad:  fix\nGood: Fix total when cart is empty\n\n5. Never commit things that do not belong. Secrets, API keys, .env files, and generated folders like node_modules should be in .gitignore before the first commit, because removing something from history later is painful, and a leaked key must be treated as leaked even after you delete it. Rotate it.\n\nWhat if you already staged the wrong file? You do not need to panic. Since Git 2.23 there is git restore --staged followed by the file name, which unstages it and keeps your edits. The git-restore page in the Git documentation lists the other options, and you should read it once so that you know which ones are destructive. Be careful with git restore on a file without --staged: it throws away your uncommitted edits.\n\ngit restore --staged notes.txt\n\nOne more habit that is not about commits, but helps all of them: commit often, push at least at the end of each working day. A commit on your laptop is a promise; a commit on a remote is a backup. Laptops get dropped, and exam week is not the time to learn that.\n\nHow do you know the habits are working? Run git log --oneline and read the last ten lines as if they belonged to a stranger. Could you tell what happened this week? Could you find the commit that introduced a bug? If yes, the history is doing its job. If not, pick one habit from above and practise only that for a week. Do not try to adopt all five at once; people who try usually keep none of them.\n\nFinally, remember that history is a tool for thinking, not a record of shame. Early commits will be messy, and that is fine. Just make them slightly less messy each week.",
+      "body_ar": "لا يهتم Git بطريقة حفظك. سيقبل بسرور commit اسمه «حاجات» يحوي أربعين تعديلًا لا علاقة بينها. تظهر المشكلة بعد ثلاثة أسابيع حين ينكسر شيء ولا يستطيع التاريخ أن يخبرك لماذا. هذه خمس عادات لا تكلّف شيئًا تقريبًا، لكنها تجعل تاريخ مشروعك مفيدًا.\n\n1. التزم بفكرة واحدة في كل commit. يجب أن تقدر على شرح الـ commit في جملة واحدة: «التحقق من البريد الفارغ عند التسجيل». فإن احتجت كلمة «و» لوصفه فغالبًا هما commitان. الـ commits الصغيرة أسهل في المراجعة وأسهل في التراجع وأسهل في العثور عليها حين تطارد خطأ.\n\n2. انظر قبل أن تضيف للمرحلة (stage). شغّل git status وgit diff قبل git add. سيريك الـ diff أمر الطباعة الذي نسيته، والملف الذي لم تقصد لمسه، وكلمة السر التي لصقتها أثناء التجربة. وتوثيق git-diff يشرح أيضًا git diff --staged، وهو يعرض بالضبط ما سيدخل في الـ commit القادم. اجعلها نظرتك الأخيرة قبل الحفظ.\n\n3. ضع التعديلات على مراحل حين يلزم. عدّلتَ ملفًا واحدًا لسببين؟ الأمر git add -p (وضع الـ patch) يعرض لك كل مقطع معدّل لتجيب بـ y أو n. وهو موثّق في دليل git-add. إنه أبسط وسيلة لتحويل عصر فوضوي إلى commitين نظيفين.\n\ngit add -p\ngit diff --staged\ngit commit -m \"Validate empty email on sign-up\"\n\n4. اكتب الرسالة لمن سيقرؤها. هذا الشخص هو أنت بعد شهر، متعبًا، تبحث عن خطأ. يقترح كتاب Pro Git عُرفًا يتبعه كثيرون: سطر عنوان قصير (نحو 50 حرفًا)، ثم سطر فارغ، ثم عند الحاجة فقط نص يشرح لماذا أُجري التعديل. فالـ diff يُظهر ماذا تغيّر أصلًا، فاصرف كلماتك على «لماذا». وكثير من الفرق تكتب العنوان بصيغة الأمر: «Fix» و«Add» و«Remove» كأنك تأمر الكود. تجنّب رسائل مثل «update» و«fix bug» و«final». قارن بين هاتين:\n\nBad:  fix\nGood: Fix total when cart is empty\n\n5. لا تحفظ ما لا ينتمي للمشروع. الأسرار ومفاتيح الـ API وملفات .env والمجلدات المولّدة مثل node_modules مكانها .gitignore قبل أول commit، لأن إزالة شيء من التاريخ لاحقًا مؤلمة، والمفتاح المسرّب يُعامَل على أنه مسرّب حتى لو حذفته. غيّر المفتاح.\n\nوماذا لو أضفتَ ملفًا خاطئًا للمرحلة؟ لا داعي للذعر. منذ Git 2.23 يوجد git restore --staged متبوعًا باسم الملف، فيُخرجه من المرحلة ويُبقي تعديلاتك. وصفحة git-restore في توثيق Git تعرض بقية الخيارات، فاقرأها مرة لتعرف أيها مدمّر. واحذر من git restore على ملف دون --staged، فهو يرمي تعديلاتك غير المحفوظة.\n\ngit restore --staged notes.txt\n\nوعادة إضافية لا تخص الـ commit لكنها تفيدها كلها: احفظ كثيرًا، وارفع (push) على الأقل في آخر كل يوم عمل. الـ commit على حاسوبك وعد، والـ commit على مستودع بعيد نسخة احتياطية. الحواسيب المحمولة تسقط، وأسبوع الامتحانات ليس وقت اكتشاف ذلك.\n\nكيف تعرف أن العادات تعمل؟ شغّل git log --oneline واقرأ آخر عشرة أسطر كأنها لشخص غريب. هل تفهم ماذا جرى هذا الأسبوع؟ هل تستطيع الوصول إلى الـ commit الذي أدخل الخطأ؟ إن كان الجواب نعم فتاريخك يؤدي وظيفته. وإن لا، فاختر عادة واحدة مما سبق وتدرّب عليها وحدها أسبوعًا. لا تحاول تبنّي الخمس معًا، فمن يفعل ذلك يخسرها كلها غالبًا.\n\nوأخيرًا تذكّر أن التاريخ أداة تفكير وليس سجلًّا للفضائح. ستكون أولى الـ commits فوضوية، وهذا طبيعي. فقط اجعلها أقل فوضى قليلًا كل أسبوع."
+    },
+    {
+      "slug": "css-grid-vs-flexbox-one-page",
+      "title_en": "CSS Grid vs Flexbox on One Page",
+      "title_ar": "CSS Grid أم Flexbox؟ الفرق في صفحة واحدة",
+      "excerpt_en": "Flexbox lays things out along one line; grid lays them out in rows and columns. Here is how to pick in ten seconds, with two copyable examples.",
+      "excerpt_ar": "Flexbox يرتّب العناصر على خط واحد، وGrid يرتّبها في صفوف وأعمدة. إليك طريقة الاختيار في عشر ثوانٍ مع مثالين تنسخهما.",
+      "days_ago": 15,
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/gap"
+      ],
+      "body_en": "People argue about grid versus flexbox as if you must pick a side. You do not. Both are part of modern CSS, both are supported in every current browser, and a real page uses both. The useful question is simpler: am I arranging things in one direction, or in two?\n\nFlexbox is one-dimensional. You choose a main axis (a row or a column), and flexbox distributes items along it, deciding how they grow, shrink and align. The MDN guide on the basic concepts of flexbox describes this main axis and cross axis model. It is the right tool when the content decides the size: a navigation bar, a row of buttons, an icon next to a label, a card footer with a price on one side and a button on the other.\n\n.nav {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n}\n\nGrid is two-dimensional. You define rows and columns, then place items into the cells they create, and items can span several rows or columns. The MDN guide on the basic concepts of grid layout explains tracks, lines and areas. It is the right tool when the layout decides the size: a card gallery, a dashboard, a page with a header, sidebar, main area and footer.\n\n.cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 1.5rem;\n}\n\nThat single repeat(auto-fit, minmax(220px, 1fr)) line is worth remembering. It tells the browser: make as many columns as fit, each at least 220 pixels wide, and share the leftover space equally. On a phone you get one column, on a laptop three or four, with no media query at all.\n\nA ten-second test. Ask: should the items line up with items in the next row? If yes, you want grid, because grid columns stay aligned across rows. Flexbox rows are independent; when items wrap onto a second line, they do not line up with the first line, and the last row often looks strange. If the items only need to line up with each other on one line, flexbox is simpler. A second question: does the content size drive the layout (flexbox), or does the layout size drive the content (grid)?\n\nThey also combine well. A common pattern is a grid for the page structure, and flexbox inside each card to push the button to the bottom:\n\n.card {\n  display: flex;\n  flex-direction: column;\n}\n.card .button {\n  margin-top: auto;\n}\n\nMistakes I see often. First, using flexbox with percentage widths and margins to fake a grid. It works until the content changes. Second, using grid for a simple row of two items, which adds code with no gain. Third, forgetting gap. The gap property works in both flexbox and grid, and it replaces the old habit of putting margins on children and then removing the margin from the last one. Fourth, adding fixed heights to containers. Let content decide the height unless you have a strong reason.\n\nBoth layouts also respect text direction. In a right-to-left page, a flex row starts from the right and a grid's first column is on the right, with no extra code. That makes them a good match for Arabic interfaces, which is the subject of another article on this site.\n\nIf you are learning, spend a day on each. For flexbox, build a navigation bar and a centred card. For grid, rebuild a magazine-style page with a header, a sidebar and a main column, then turn it into one column on small screens. Use the browser's DevTools: both Chrome and Firefox can draw overlays that show flex containers and grid lines, which makes the invisible visible.\n\nThe short rule: one line of things, use flexbox. Rows and columns that must align, use grid. And when unsure, build it with flexbox first, notice what annoys you, and move to grid when it does.",
+      "body_ar": "يتجادل الناس حول grid وflexbox كأن عليك أن تختار فريقًا. لا. كلاهما جزء من CSS الحديثة، وكلاهما مدعوم في المتصفحات الحالية كلها، والصفحة الحقيقية تستخدمهما معًا. السؤال النافع أبسط: هل أرتّب العناصر في اتجاه واحد أم في اتجاهين؟\n\nFlexbox أحادي البعد. تختار محورًا رئيسيًا (صفًّا أو عمودًا) فيوزّع العناصر عليه، ويقرّر كيف تتمدّد وتنكمش وتُحاذى. دليل MDN عن المفاهيم الأساسية لـ flexbox يشرح نموذج المحور الرئيسي والمحور المتقاطع. وهو الأداة المناسبة حين يحدّد المحتوى الحجم: شريط تنقل، أو صف أزرار، أو أيقونة بجانب نص، أو ذيل بطاقة فيه السعر في جهة والزر في الجهة الأخرى.\n\n.nav {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n}\n\nأما Grid فثنائي البعد. تحدّد الصفوف والأعمدة ثم تضع العناصر في الخلايا الناتجة، ويمكن للعنصر أن يمتد على عدة صفوف أو أعمدة. دليل MDN عن المفاهيم الأساسية لـ grid يشرح المسارات والخطوط والمناطق. وهو الأداة المناسبة حين يحدّد التخطيط حجم المحتوى: معرض بطاقات، أو لوحة معلومات، أو صفحة فيها رأس وشريط جانبي ومساحة رئيسية وذيل.\n\n.cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 1.5rem;\n}\n\nهذا السطر الواحد repeat(auto-fit, minmax(220px, 1fr)) يستحق أن تحفظه. فهو يقول للمتصفح: اصنع أكبر عدد من الأعمدة يتّسع له المكان، عرض كل عمود لا يقل عن 220 بكسل، ووزّع المساحة المتبقية بالتساوي. على الهاتف تحصل على عمود واحد، وعلى اللابتوب ثلاثة أو أربعة، دون media query واحدة.\n\nاختبار العشر ثوانٍ: اسأل نفسك هل يجب أن تصطف عناصر هذا الصف مع عناصر الصف التالي؟ إن نعم فأنت تريد grid، لأن أعمدته تبقى متراصّة عبر الصفوف. أما صفوف flexbox فمستقلة؛ إذا التفّت العناصر إلى سطر ثانٍ فلن تصطف مع السطر الأول، وغالبًا يبدو الصف الأخير غريبًا. وإن كان المطلوب أن تتراصّ العناصر ضمن سطر واحد فقط فـ flexbox أبسط. وسؤال ثانٍ: هل المحتوى هو الذي يقود التخطيط (flexbox) أم التخطيط هو الذي يقود المحتوى (grid)؟\n\nويتعاونان جيدًا. نمط شائع: grid لهيكل الصفحة، وflexbox داخل كل بطاقة ليدفع الزر إلى أسفلها:\n\n.card {\n  display: flex;\n  flex-direction: column;\n}\n.card .button {\n  margin-top: auto;\n}\n\nأخطاء أراها كثيرًا. الأول: استخدام flexbox بعروض مئوية وهوامش لتقليد grid؛ ينجح حتى يتغيّر المحتوى. الثاني: استخدام grid لصف بسيط من عنصرين، فتزيد الكود دون فائدة. الثالث: نسيان gap؛ فهي تعمل في flexbox وgrid معًا وتغنيك عن عادة وضع هوامش على الأبناء ثم إلغاء هامش الأخير. الرابع: إعطاء الحاويات ارتفاعات ثابتة؛ اترك المحتوى يحدّد الارتفاع ما لم يوجد سبب قوي.\n\nوكلا التخطيطين يحترم اتجاه النص. في صفحة من اليمين إلى اليسار يبدأ صف flex من اليمين، ويقع أول عمود في grid على اليمين، دون كود إضافي. وهذا يجعلهما مناسبين لواجهات العربية، وهو موضوع مقال آخر في هذا الموقع.\n\nإن كنت تتعلّم فخصّص يومًا لكل منهما. مع flexbox ابنِ شريط تنقل وبطاقة في المنتصف. ومع grid أعد بناء صفحة بنمط المجلات فيها رأس وشريط جانبي وعمود رئيسي، ثم حوّلها إلى عمود واحد على الشاشات الصغيرة. واستعن بأدوات المطوّر في المتصفح: كروم وفايرفوكس يرسمان طبقات تُظهر حاويات flex وخطوط grid، فيصير الخفيّ مرئيًا.\n\nالقاعدة المختصرة: سطر واحد من العناصر فاستخدم flexbox. وصفوف وأعمدة يجب أن تتراصّ فاستخدم grid. وإن ترددت فابدأ بـ flexbox، وانتبه لما يزعجك، وانتقل إلى grid حين يزعجك."
+    },
+    {
+      "slug": "30-day-learning-plan-for-busy-beginners",
+      "title_en": "A 30-Day Programming Plan for People With Classes or a Job",
+      "title_ar": "خطة 30 يومًا لتعلّم البرمجة لمن عنده جامعة أو عمل",
+      "excerpt_en": "Forty minutes a day, one rest day a week, one small project at the end. A plan built for tired people, not for motivation videos.",
+      "excerpt_ar": "أربعون دقيقة يوميًا، ويوم راحة كل أسبوع، ومشروع صغير في النهاية. خطة مبنية للمتعبين لا لفيديوهات التحفيز.",
+      "days_ago": 22,
+      "sources": [
+        "https://docs.python.org/3/tutorial/",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+        "https://git-scm.com/book/en/v2"
+      ],
+      "body_en": "Most beginner plans assume you have four free hours every evening. If you are in lectures until the afternoon or working a shift, that plan fails by day four, and then you feel guilty on top of tired. This plan assumes the opposite: you have about 40 minutes on a good day, 15 on a bad one, and one day a week off. It is a skeleton; change the language to suit you.\n\nThe rules. One: the daily slot is fixed in time, not in mood. Attach it to something you already do, such as right after dinner or on the bus. Two: 15 minutes counts. A short session on a bad day keeps the habit alive, and the habit matters more than the amount. Three: every session ends with something you typed and ran yourself. Watching someone else code feels like learning but mostly is not. Four: one rest day per week is part of the plan, not a failure.\n\nWeek 1, the tools. Install the language and a code editor. If you choose Python, the official tutorial at docs.python.org is a good free text; if you choose the web, the MDN learning area is the equivalent. Days 1 to 3: run \"hello world\" and then change it. Print your name, do some arithmetic, make a variable. Days 4 and 5: learn to read an error message and fix one on purpose. Day 6: learn the terminal basics (cd, ls or dir, mkdir). Day 7: rest.\n\nWeek 2, the building blocks. Conditions and loops, then lists and dictionaries, then functions. For each concept, write three tiny programs of your own before moving on, such as a number guessing game, a grade calculator, or a to-do list that prints in the terminal. Resist watching a second explanation of something you have not practised yet. Day 14: rest, and look back at your folder. You should already have ten or more small files.\n\nWeek 3, Git and a project idea. Spend the first three days on Git: init, add, commit, and pushing to a remote. The free Pro Git book on git-scm.com covers the basics in its first chapters, and you do not need to read more than that now. Then choose a project that you will use yourself. A tracker for your expenses, a flashcard quiz for your university course, a script that renames your downloaded files. Write down what version 1 does in three sentences. Keep it embarrassingly small. Day 21: rest.\n\nWeek 4, build and finish. Days 22 to 27 are for the project. Each day, pick one task that you can finish in the time you have and commit when it works. When you get stuck, use the 20 minute rule: try on your own for 20 minutes, then search, and only then ask someone. When you ask, show the code and the full error message. Day 28: write a short README that says what the project does and how to run it. Day 29: show it to one person. Day 30: write down what was hard, and choose the next small project.\n\nAdjustments for real life. Exam week or double shifts: drop to 15 minutes and re-read your own code instead of learning something new. Missed three days: do not repeat the missed lessons; restart from where you stopped, with a 15 minute session. Bored: change the project, not the plan. Confused for more than a day: you probably skipped a practice step, so go back and write the three tiny programs.\n\nWhat to expect. After 30 days you will not be a developer. You will have written roughly 20 hours of code, finished one small project, and learned how to learn the next topic. That is a good place to be, and it is what a second month builds on, whether it is pandas, a web page, or an app.\n\nA last note on comparison. Others online say they learned everything in 30 days. Few of them were studying or working at the same time. Your useful comparison is with yourself on day 1: could you do on day 30 something that you could not on day 1? If yes, the plan worked.",
+      "body_ar": "معظم خطط المبتدئين تفترض أن لديك أربع ساعات فارغة كل مساء. وإن كنت في محاضرات حتى العصر أو تعمل في وردية فستنهار الخطة في اليوم الرابع، ثم تشعر بالذنب فوق التعب. هذه الخطة تفترض العكس: لديك نحو 40 دقيقة في اليوم الجيد، و15 دقيقة في اليوم السيئ، ويومًا واحدًا إجازة في الأسبوع. هي هيكل عام، فبدّل اللغة بما يناسبك.\n\nالقواعد. الأولى: الموعد اليومي ثابت في الوقت لا في المزاج. اربطه بشيء تفعله أصلًا، كما بعد العشاء أو في المواصلات. الثانية: الخمس عشرة دقيقة تُحسب. جلسة قصيرة في يوم سيئ تُبقي العادة حيّة، والعادة أهم من الكمّ. الثالثة: تنتهي كل جلسة بشيء كتبتَه أنت وشغّلتَه. مشاهدة شخص آخر يكتب الكود تعطي إحساس التعلّم لكنها غالبًا ليست تعلّمًا. الرابعة: يوم الراحة الأسبوعي جزء من الخطة وليس فشلًا.\n\nالأسبوع الأول: الأدوات. ثبّت اللغة ومحرّر الكود. إن اخترت بايثون فالدليل التعليمي الرسمي في docs.python.org نص مجاني جيد، وإن اخترت الويب فمنطقة التعلّم في MDN هي المقابل. الأيام 1 إلى 3: شغّل «hello world» ثم عدّلها. اطبع اسمك، وأجرِ عمليات حسابية، وأنشئ متغيرًا. اليومان 4 و5: تعلّم قراءة رسالة الخطأ، وتسبّب في خطأ عمدًا وأصلحه. اليوم 6: أساسيات الطرفية (cd وls أو dir وmkdir). اليوم 7: راحة.\n\nالأسبوع الثاني: لبنات البناء. الشروط والحلقات، ثم القوائم والقواميس، ثم الدوال. لكل مفهوم اكتب ثلاثة برامج صغيرة من عندك قبل أن تنتقل، مثل لعبة تخمين رقم، أو حاسبة تقدير، أو قائمة مهام تُطبع في الطرفية. قاوم أن تشاهد شرحًا ثانيًا لشيء لم تتدرّب عليه بعد. اليوم 14: راحة، وانظر إلى مجلدك. يفترض أن تجد فيه عشرة ملفات صغيرة أو أكثر.\n\nالأسبوع الثالث: Git وفكرة المشروع. اقضِ الأيام الثلاثة الأولى مع Git: init وadd وcommit والرفع إلى مستودع بعيد. كتاب Pro Git المجاني في git-scm.com يغطي الأساسيات في فصوله الأولى، ولا تحتاج الآن أن تقرأ أكثر. ثم اختر مشروعًا ستستخدمه بنفسك: متتبّع لمصروفاتك، أو اختبار بطاقات لمادة جامعية، أو سكربت يعيد تسمية ملفاتك المحمّلة. اكتب ما تفعله النسخة الأولى في ثلاث جمل، واجعلها صغيرة بصورة محرجة. اليوم 21: راحة.\n\nالأسبوع الرابع: ابنِ وأنهِ. الأيام 22 إلى 27 للمشروع. في كل يوم اختر مهمة واحدة تستطيع إنهاءها في وقتك واحفظ commit حين تعمل. وحين تتعثر فاستخدم قاعدة العشرين دقيقة: حاول وحدك عشرين دقيقة، ثم ابحث، ثم اسأل غيرك. وحين تسأل فأرِ الكود ورسالة الخطأ كاملة. اليوم 28: اكتب README قصيرًا يذكر ما يفعله المشروع وكيف يُشغَّل. اليوم 29: أرِه لشخص واحد. اليوم 30: دوّن ما كان صعبًا، واختر مشروعك الصغير التالي.\n\nتعديلات للحياة الواقعية. أسبوع امتحانات أو ورديتان متتاليتان: انزل إلى 15 دقيقة وأعد قراءة كودك بدل تعلّم جديد. فاتتك ثلاثة أيام: لا تُعد الدروس الفائتة، بل أكمل من حيث توقفت بجلسة 15 دقيقة. شعرت بالملل: غيّر المشروع لا الخطة. حيرة تتجاوز يومًا: غالبًا قفزت عن خطوة التدرّب، فارجع واكتب البرامج الثلاثة الصغيرة.\n\nماذا تتوقع. بعد 30 يومًا لن تكون مطوّرًا. لكن ستكون قد كتبت نحو 20 ساعة من الكود، وأنجزت مشروعًا صغيرًا، وتعلّمت كيف تتعلّم الموضوع التالي. وهذا مكان جيد تبدأ منه، ويبني عليه الشهر الثاني سواء كان pandas أو صفحة ويب أو تطبيقًا.\n\nوكلمة أخيرة عن المقارنة. يقول بعض الناس على الإنترنت إنهم تعلّموا كل شيء في 30 يومًا، وقليل منهم كان يدرس أو يعمل في الوقت نفسه. مقارنتك المفيدة هي مع نفسك في اليوم الأول: هل تستطيع في اليوم الثلاثين فعل شيء لم تكن تستطيعه؟ إن نعم فقد نجحت الخطة."
+    },
+    {
+      "slug": "why-rtl-matters-dir-and-logical-css",
+      "title_en": "Why right-to-left support matters",
+      "title_ar": "لماذا يهمّ دعم RTL في موقعك",
+      "excerpt_en": "Arabic pages are not English pages with the text swapped. Set dir, use logical properties, and let the browser mirror the layout for you.",
+      "excerpt_ar": "صفحة العربية ليست صفحة إنجليزية بنص مبدّل. اضبط dir، واستخدم الخصائص المنطقية، ودع المتصفح يعكس التخطيط عنك.",
+      "days_ago": 31,
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang"
+      ],
+      "body_en": "Hundreds of millions of people read Arabic, Hebrew, Persian and Urdu from right to left. If your site is for them, right-to-left (RTL) support is not decoration. A page that is merely translated, with English alignment, feels broken: the logo is on the wrong side, the back arrow points the wrong way, and the eye has to fight the layout. Good RTL is mostly cheap if you plan it from the first line of CSS.\n\nStep one is the HTML. Set the language and the direction on the root element:\n\n<html lang=\"ar\" dir=\"rtl\">\n\nThe dir attribute (documented on MDN as a global attribute) accepts ltr, rtl and auto. The lang attribute tells screen readers which voice to use and helps search engines. Do both. With dir=\"rtl\", the browser flips text alignment, the order of inline content, scrollbars, table column order, and the starting side of flexbox and grid. You get a lot for free.\n\nMixed content needs care. A comment or username can be in either language and may be inserted into a sentence of the other. For user-generated text, use dir=\"auto\" on the element, or wrap it in the bdi element, which isolates its direction from surrounding text. Otherwise, punctuation and numbers can jump to odd places in a line.\n\nStep two is your CSS. The old physical properties (margin-left, padding-right, text-align: left, float: left, left: 0) are tied to the screen. In RTL they point to the wrong side. CSS logical properties are tied to the writing direction instead. MDN's guide to logical properties and values lists them. The mapping you will use most:\n\nmargin-left        -> margin-inline-start\nmargin-right       -> margin-inline-end\npadding-left       -> padding-inline-start\nborder-left        -> border-inline-start\ntext-align: left   -> text-align: start\nleft: 0            -> inset-inline-start: 0\nwidth / height     -> inline-size / block-size\n\nIn an LTR page, inline-start is the left; in an RTL page, it is the right. So a card written once with margin-inline-start: 1rem is correct in both languages, and you never need a second stylesheet. For shorthand, margin-inline: 1rem 2rem sets the start and end together, and padding-block does the same for top and bottom.\n\nStep three: not everything should flip. Icons that show direction, such as arrows, chevrons, \"back\" and \"next\", should mirror in RTL. Icons for physical objects (a clock, a phone, a play button on a video timeline) usually should not. Charts that show time are a debated case; many designs keep time moving left to right even in Arabic. Numbers inside text are read left to right even in an Arabic sentence, and that is correct. Also decide whether to use Western digits (0 to 9) or Eastern Arabic digits; both are used, and your audience and country should drive the choice, so ask users instead of guessing.\n\nStep four: test with real text. Lorem ipsum in Latin letters will not show you broken layouts. Fill your page with real Arabic, including long words, and with a long English product name in the middle of a sentence. Look at forms, tables, and any place where text sits next to an icon. Fonts matter too: choose a font with proper Arabic glyphs and enough weights, because a fallback font mixed with your Latin font looks uneven.\n\nThere is also a business argument. A site that feels native to its readers gets read longer and trusted faster, and it is cheaper to build the right way at the beginning than to retrofit later, when physical properties are scattered across a thousand lines of CSS.\n\nA practical checklist: set lang and dir on html; use logical properties for margin, padding, border and position; mirror directional icons only; use dir=\"auto\" or bdi for user content; test with real Arabic text and a long English name. Do these five things and you will have avoided most RTL bugs.",
+      "body_ar": "مئات الملايين يقرؤون العربية والعبرية والفارسية والأردية من اليمين إلى اليسار. وإن كان موقعك لهم فدعم الاتجاه من اليمين إلى اليسار (RTL) ليس زينة. صفحة مترجمة فقط، بمحاذاة إنجليزية، تبدو مكسورة: الشعار في الجهة الخطأ، وسهم الرجوع يشير إلى الاتجاه الخطأ، والعين تتصارع مع التخطيط. ودعم RTL الجيد رخيص في الغالب إن خطّطت له من أول سطر CSS.\n\nالخطوة الأولى في HTML. اضبط اللغة والاتجاه على العنصر الجذر:\n\n<html lang=\"ar\" dir=\"rtl\">\n\nالسمة dir (الموثّقة في MDN كسمة عامة) تقبل ltr وrtl وauto. والسمة lang تُخبر قارئات الشاشة بأي صوت تقرأ وتفيد محركات البحث. استخدم الاثنتين. وعند dir=\"rtl\" يقلب المتصفح محاذاة النص، وترتيب المحتوى المضمَّن، وأشرطة التمرير، وترتيب أعمدة الجداول، وجهة البداية في flexbox وgrid. فتحصل على الكثير مجانًا.\n\nالمحتوى المختلط يحتاج انتباهًا. قد يكون التعليق أو اسم المستخدم بأي لغة ويُدرَج في جملة بلغة أخرى. للنصوص التي يكتبها المستخدمون استخدم dir=\"auto\" على العنصر، أو غلّفها بعنصر bdi الذي يعزل اتجاهها عمّا حولها. وإلا قفزت علامات الترقيم والأرقام إلى أماكن غريبة في السطر.\n\nالخطوة الثانية في CSS. الخصائص المادية القديمة (margin-left وpadding-right وtext-align: left وfloat: left وleft: 0) مرتبطة بالشاشة، فتشير في RTL إلى الجهة الخطأ. أما الخصائص المنطقية فمرتبطة باتجاه الكتابة. دليل MDN عن الخصائص والقيم المنطقية يسردها. وهذه أكثر المقابلات استخدامًا:\n\nmargin-left        -> margin-inline-start\nmargin-right       -> margin-inline-end\npadding-left       -> padding-inline-start\nborder-left        -> border-inline-start\ntext-align: left   -> text-align: start\nleft: 0            -> inset-inline-start: 0\nwidth / height     -> inline-size / block-size\n\nفي صفحة LTR تكون inline-start هي اليسار، وفي صفحة RTL هي اليمين. فبطاقة تكتبها مرة واحدة بـ margin-inline-start: 1rem تصحّ في اللغتين، ولا تحتاج ملف تنسيق ثانيًا. وللاختصار margin-inline: 1rem 2rem تضبط البداية والنهاية معًا، وpadding-block تفعل المثل للأعلى والأسفل.\n\nالخطوة الثالثة: ليس كل شيء يُعكس. الأيقونات التي تدل على اتجاه، كالأسهم وchevrons و«رجوع» و«التالي»، يجب أن تنعكس في RTL. أما أيقونات الأشياء المادية (ساعة، هاتف، زر تشغيل على شريط فيديو) فغالبًا لا. والرسوم البيانية الزمنية مسألة فيها خلاف؛ كثير من التصاميم يُبقي الزمن يسير من اليسار إلى اليمين حتى بالعربية. والأرقام داخل النص تُقرأ من اليسار إلى اليمين حتى في جملة عربية، وهذا صحيح. وقرّر أيضًا هل تستخدم الأرقام الغربية (0 إلى 9) أم الهندية؛ كلتاهما مستخدمتان، ويجب أن يحدّد جمهورك وبلده الاختيار، فاسأل المستخدمين ولا تخمّن.\n\nالخطوة الرابعة: اختبر بنص حقيقي. نص Lorem ipsum بحروف لاتينية لن يكشف لك التخطيطات المكسورة. املأ صفحتك بعربية حقيقية تتضمن كلمات طويلة، وضع اسم منتج إنجليزيًا طويلًا في منتصف جملة. وانظر إلى النماذج والجداول وكل موضع يجاور فيه النص أيقونة. والخط مهم أيضًا: اختر خطًا فيه حروف عربية سليمة وأوزان كافية، فالخط البديل الممزوج مع خطك اللاتيني يبدو غير متناسق.\n\nوهناك حجة تجارية أيضًا. الموقع الذي يشعر قارئه بأنه مصنوع له يُقرأ أطول ويُوثق به أسرع، وبناؤه صحيحًا من البداية أرخص من الإصلاح لاحقًا حين تكون الخصائص المادية منتشرة في ألف سطر CSS.\n\nقائمة عملية: اضبط lang وdir على html؛ استخدم الخصائص المنطقية للهوامش والحشو والحدود والموضع؛ اعكس الأيقونات الاتجاهية فقط؛ استخدم dir=\"auto\" أو bdi لمحتوى المستخدمين؛ اختبر بعربية حقيقية واسم إنجليزي طويل. افعل هذه الأمور الخمسة وستتجنب معظم أخطاء RTL."
+    }
+  ]
+}

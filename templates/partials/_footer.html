@@ -1,0 +1,23 @@
+{% load i18n static %}
+{# The back of the pass: a paper panel with a scalloped top edge. #}
+<footer class="site-footer">
+  <div class="postcard">
+    <div class="postcard__grid">
+      <div>
+        <h2>{% translate "See you in the lesson" %}</h2>
+      </div>
+      <ul class="postcard__links">
+        <li class="postcard__stamp" aria-hidden="true"><img src="{% static 'img/photos/cairo-night-aerial.jpg' %}" alt="" width="80" height="107" loading="lazy" decoding="async"></li>
+        <li><a href="{% url 'courses:list' %}">{% translate "All courses" %}</a></li>
+        <li><a href="{% url 'blog:list' %}">{% translate "Journal" %}</a></li>
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'accounts:learning' %}">{% translate "My courses" %}</a></li>
+        {% else %}
+          <li><a href="{% url 'accounts:signup' %}">{% translate "Create an account" %}</a></li>
+        {% endif %}
+        <li><a href="mailto:hello@madar.academy">hello@madar.academy</a></li>
+      </ul>
+    </div>
+    <p class="postcard__imprint">© {% now "Y" %} {% translate "Madar Academy" %} · {% translate "Payments by Stripe" %} · <a href="{% static 'CREDITS.md' %}">{% translate "Photo credits" %}</a></p>
+  </div>
+</footer>

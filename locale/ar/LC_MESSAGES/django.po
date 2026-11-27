@@ -1,0 +1,659 @@
+# Arabic translation for Madar · مدار
+# Source strings are English (in templates and code); this file maps them to Arabic.
+# Compile with:  python manage.py compiletranslations
+msgid ""
+msgstr ""
+"Project-Id-Version: madar 1.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "%(m)s min"
+msgstr "%(m)s دقيقة"
+
+msgid "%(n)s articles"
+msgstr "%(n)s مقالات"
+
+msgid "%(n)s min read"
+msgstr "قراءة %(n)s دقائق"
+
+msgid "%(when)s ago"
+msgstr "منذ %(when)s"
+
+msgid "Two learners working through code together"
+msgstr "متعلّمان يعملان على كود معًا"
+
+msgid "A learner coding at his desk at home"
+msgstr "متعلّم يكتب كودًا على مكتبه في البيت"
+
+msgid "A reply must belong to the same course."
+msgstr "يجب أن يكون الرد في الدورة نفسها."
+
+msgid "Add a video file or a video link."
+msgstr "أضف ملف فيديو أو رابط فيديو."
+
+msgid "Admit one"
+msgstr "تذكرة لشخص واحد"
+
+msgid "Advanced"
+msgstr "متقدم"
+
+msgid "All courses"
+msgstr "كل الدورات"
+
+msgid "Already a student?"
+msgstr "طالب بالفعل؟"
+
+msgid "An account with this email already exists."
+msgstr "يوجد حساب بهذا البريد الإلكتروني بالفعل."
+
+msgid "Arabic"
+msgstr "العربية"
+
+msgid "Arabic and English, switch any time"
+msgstr "بالعربية والإنجليزية، وبدّل متى شئت"
+
+msgid "Ask the instructor under the video"
+msgstr "اسأل المدرّب تحت الفيديو"
+
+msgid "Back"
+msgstr "السابق"
+
+msgid "Back to the course"
+msgstr "العودة إلى الدورة"
+
+msgid "Back to the home page"
+msgstr "العودة إلى الصفحة الرئيسية"
+
+msgid "Before you buy"
+msgstr "قبل أن تشتري"
+
+msgid "Beginner"
+msgstr "مبتدئ"
+
+msgid "Blank lines separate paragraphs."
+msgstr "اترك سطرًا فارغًا بين الفقرات."
+
+msgid "body (Arabic)"
+msgstr "النص (بالعربية)"
+
+msgid "body (English)"
+msgstr "النص (بالإنجليزية)"
+
+msgid "Browse all courses"
+msgstr "تصفّح كل الكورسات"
+
+msgid "Buy with Stripe"
+msgstr "اشترِ عبر Stripe"
+
+msgid "Cairo at dusk, towers along the Nile"
+msgstr "القاهرة ليلًا، أبراج على النيل"
+
+msgid "Can I ask questions?"
+msgstr "هل أستطيع أن أسأل؟"
+
+msgid "Canceled"
+msgstr "ملغي"
+
+msgid "Card payments through Stripe, in US dollars"
+msgstr "الدفع بالبطاقة عبر Stripe، بالدولار الأمريكي"
+
+msgid "Checkout canceled — you haven't been charged."
+msgstr "تم إلغاء الدفع — لم يُخصم منك أي مبلغ."
+
+msgid "Code on a screen next to a cup of coffee"
+msgstr "كود على الشاشة بجوار فنجان قهوة"
+
+msgid "comment"
+msgstr "تعليق"
+
+msgid "Comment removed."
+msgstr "تم حذف التعليق."
+
+msgid "Content"
+msgstr "المحتوى"
+
+msgid "Course"
+msgstr "الدورة"
+
+msgid "course"
+msgstr "دورة"
+
+msgid "Course saved."
+msgstr "تم حفظ الدورة."
+
+msgid "Courses"
+msgstr "الدورات"
+
+msgid "courses"
+msgstr "دورات"
+
+msgid "cover image"
+msgstr "صورة الغلاف"
+
+msgid "Create account"
+msgstr "إنشاء الحساب"
+
+msgid "Create an account"
+msgstr "أنشئ حسابًا"
+
+msgid "Create an account to enrol"
+msgstr "أنشئ حسابًا للاشتراك"
+
+msgid "Create your account"
+msgstr "أنشئ حسابك"
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Data"
+msgstr "البيانات"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "description (Arabic)"
+msgstr "الوصف (بالعربية)"
+
+msgid "description (English)"
+msgstr "الوصف (بالإنجليزية)"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Discussion"
+msgstr "النقاش"
+
+msgid "Dismiss"
+msgstr "إغلاق"
+
+msgid "Do I need any experience?"
+msgstr "هل أحتاج إلى خبرة سابقة؟"
+
+msgid "Draft"
+msgstr "مسودة"
+
+msgid "duration (minutes)"
+msgstr "المدة (بالدقائق)"
+
+msgid "Edit article"
+msgstr "تعديل المقال"
+
+msgid "Edit course"
+msgstr "تعديل الدورة"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "English"
+msgstr "الإنجليزية"
+
+msgid "Enrol for free"
+msgstr "اشترك مجانًا"
+
+msgid "Enrolments"
+msgstr "الاشتراكات"
+
+msgid "Every page in Arabic and English"
+msgstr "كل صفحة بالعربية والإنجليزية"
+
+msgid "excerpt (Arabic)"
+msgstr "المقتطف (بالعربية)"
+
+msgid "excerpt (English)"
+msgstr "المقتطف (بالإنجليزية)"
+
+msgid "Free"
+msgstr "مجانية"
+
+msgid "From choosing to building"
+msgstr "من الاختيار إلى البناء"
+
+msgid "From the journal"
+msgstr "من المدوّنة"
+
+msgid "Full admin"
+msgstr "الإدارة الكاملة"
+
+msgid "Git & terminal"
+msgstr "Git وسطر الأوامر"
+
+msgid "Hands typing on a keyboard in a dark room"
+msgstr "يدان تكتبان على لوحة المفاتيح في غرفة مظلمة"
+
+msgid "How a course works"
+msgstr "كيف يعمل الكورس"
+
+msgid "I already have an account"
+msgstr "لديّ حساب بالفعل"
+
+msgid "In this lesson"
+msgstr "في هذا الدرس"
+
+msgid "Instructor"
+msgstr "المدرّب"
+
+msgid "instructor"
+msgstr "المدرّب"
+
+msgid "Intermediate"
+msgstr "متوسط"
+
+msgid "Invalid comment."
+msgstr "تعليق غير صالح."
+
+msgid "Is there a free course?"
+msgstr "هل يوجد كورس مجاني؟"
+
+msgid "It opens at once"
+msgstr "يُفتح فورًا"
+
+msgid "It's yours."
+msgstr "أصبحت لك."
+
+msgid "Join"
+msgstr "انضم"
+
+msgid "Journal"
+msgstr "المدوّنة"
+
+msgid "Keep reading"
+msgstr "تابع القراءة"
+
+msgid "Learn to code in your own language"
+msgstr "تعلّم البرمجة بلغتك أنت"
+
+msgid "Length"
+msgstr "المدة"
+
+msgid "lessons (Arabic)"
+msgstr "الدروس (بالعربية)"
+
+msgid "lessons (English)"
+msgstr "الدروس (بالإنجليزية)"
+
+msgid "level"
+msgstr "المستوى"
+
+msgid "Live"
+msgstr "منشورة"
+
+msgid "Locked"
+msgstr "مقفول"
+
+msgid "Madar"
+msgstr "مدار"
+
+msgid "Madar Academy"
+msgstr "أكاديمية مدار"
+
+msgid "Madar is an online programming academy in Arabic and English. Buy a course once and it opens for you: the lesson, and a discussion with the instructor."
+msgstr "مدار أكاديمية برمجة على الإنترنت بالعربية والإنجليزية. اشترِ الكورس مرة واحدة فيُفتح لك: الدرس، ونقاش مع المدرّب."
+
+msgid "Madar — home"
+msgstr "مدار — الصفحة الرئيسية"
+
+msgid "Main"
+msgstr "القائمة الرئيسية"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "Mobile"
+msgstr "الموبايل"
+
+msgid "My courses"
+msgstr "كورساتي"
+
+msgid "New article"
+msgstr "مقال جديد"
+
+msgid "New course"
+msgstr "دورة جديدة"
+
+msgid "New courses are on their way."
+msgstr "دورات جديدة في الطريق."
+
+msgid "New here?"
+msgstr "جديد هنا؟"
+
+msgid "Newer"
+msgstr "الأحدث"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No articles yet."
+msgstr "لا توجد مقالات بعد."
+
+msgid "No comments yet. Ask the first question."
+msgstr "لا توجد تعليقات بعد. اطرح أول سؤال."
+
+msgid "No courses yet."
+msgstr "لا توجد دورات بعد."
+
+msgid "No courses yet. Pick one to get started."
+msgstr "لا توجد كورسات بعد. اختر واحدًا لتبدأ."
+
+msgid "No sales yet."
+msgstr "لا توجد مبيعات بعد."
+
+msgid "Not for the beginner courses. Each course page says its level and what you should know first."
+msgstr "ليس لكورسات المبتدئين. صفحة كل كورس توضّح مستواه وما يجب أن تعرفه قبله."
+
+msgid "Nour"
+msgstr "نور"
+
+msgid "Older"
+msgstr "الأقدم"
+
+msgid "One lesson per line."
+msgstr "درس واحد في كل سطر."
+
+msgid "One payment, the course stays yours"
+msgstr "دفعة واحدة، ويظل الكورس لك"
+
+msgid "Only you. The video and the discussion are tied to your account; the course page stays public so others can decide."
+msgstr "أنت فقط. الفيديو والنقاش مرتبطان بحسابك، وتبقى صفحة الكورس عامة ليقرّر الآخرون."
+
+msgid "Open"
+msgstr "مفتوح"
+
+msgid "Open the course"
+msgstr "افتح الكورس"
+
+msgid "Open the journal"
+msgstr "افتح المدوّنة"
+
+msgid "Optional. Without one, the track's photo is used."
+msgstr "اختياري. بدونها تُستخدم صورة المسار."
+
+msgid "Or paste a direct .mp4 link or a YouTube/Vimeo link."
+msgstr "أو الصق رابط ‎.mp4 مباشر أو رابط YouTube/Vimeo."
+
+msgid "Output"
+msgstr "المخرجات"
+
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+msgid "Pages"
+msgstr "الصفحات"
+
+msgid "Paid"
+msgstr "مدفوع"
+
+msgid "Payment processing"
+msgstr "جارٍ معالجة الدفع"
+
+msgid "Payments"
+msgstr "المدفوعات"
+
+msgid "Payments are not configured yet. Please try again later."
+msgstr "لم يتم إعداد المدفوعات بعد. حاول لاحقًا."
+
+msgid "Payments aren't configured on this server yet."
+msgstr "لم يتم إعداد المدفوعات على هذا الخادم بعد."
+
+msgid "Payments by Stripe"
+msgstr "المدفوعات عبر Stripe"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+msgid "Photo credits"
+msgstr "حقوق الصور"
+
+msgid "Pick a course"
+msgstr "اختر كورسًا"
+
+msgid "post"
+msgstr "مقال"
+
+msgid "Post comment"
+msgstr "انشر التعليق"
+
+msgid "Post reply"
+msgstr "انشر الرد"
+
+msgid "Post saved."
+msgstr "تم حفظ المقال."
+
+msgid "posts"
+msgstr "مقالات"
+
+msgid "Price"
+msgstr "السعر"
+
+msgid "price (USD)"
+msgstr "السعر (بالدولار)"
+
+msgid "Programming courses that open for you"
+msgstr "كورسات برمجة تُفتح لك"
+
+msgid "publish date"
+msgstr "تاريخ النشر"
+
+msgid "published"
+msgstr "منشور"
+
+msgid "Python"
+msgstr "بايثون"
+
+msgid "Questions are welcome. Ctrl + Enter to post."
+msgstr "الأسئلة مرحّب بها. Ctrl + Enter للنشر."
+
+msgid "Quick links"
+msgstr "روابط سريعة"
+
+msgid "Read"
+msgstr "اقرأ"
+
+msgid "Read the journal"
+msgstr "اقرأ المدوّنة"
+
+msgid "Recent sales"
+msgstr "أحدث المبيعات"
+
+msgid "Replies cannot be nested further."
+msgstr "لا يمكن الرد على رد."
+
+msgid "Reply"
+msgstr "رد"
+
+msgid "Reply to %(name)s…"
+msgstr "رُدّ على %(name)s…"
+
+msgid "Revenue, all time"
+msgstr "الإيرادات، الإجمالي"
+
+msgid "Revenue, last 30 days"
+msgstr "الإيرادات، آخر 30 يومًا"
+
+msgid "Run"
+msgstr "تشغيل"
+
+msgid "Save article"
+msgstr "احفظ المقال"
+
+msgid "Save course"
+msgstr "احفظ الدورة"
+
+msgid "See the courses"
+msgstr "شوف الكورسات"
+
+msgid "See you in the lesson"
+msgstr "نشوفك في الدرس"
+
+msgid "Set 0 for a free course."
+msgstr "اكتب 0 لدورة مجانية."
+
+msgid "Share a thought or ask a question…"
+msgstr "شارك فكرة أو اطرح سؤالًا…"
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+msgid "Start the free course"
+msgstr "ابدأ الكورس المجاني"
+
+msgid "Start with the free course"
+msgstr "ابدأ بالكورس المجاني"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Stripe is still confirming the payment. The course unlocks by itself as soon as it's done — refresh in a moment."
+msgstr "ما زال Stripe يؤكّد الدفع. سيُفتح الكورس تلقائيًا فور الانتهاء — حدّث الصفحة بعد لحظات."
+
+msgid "Stripe tells us when it settles and the course unlocks by itself. You don't need to do anything else."
+msgstr "يخبرنا Stripe عندما يكتمل الدفع، فيُفتح الكورس تلقائيًا. لا تحتاج إلى فعل أي شيء آخر."
+
+msgid "Students"
+msgstr "الطلاب"
+
+msgid "tagline (Arabic)"
+msgstr "الوصف المختصر (بالعربية)"
+
+msgid "tagline (English)"
+msgstr "الوصف المختصر (بالإنجليزية)"
+
+msgid "Test mode: pay with card 4242 4242 4242 4242, any future date and CVC."
+msgstr "وضع التجربة: ادفع بالبطاقة 4242 4242 4242 4242، وأي تاريخ مستقبلي وأي CVC."
+
+msgid "The course opens the moment payment succeeds"
+msgstr "يُفتح الكورس لحظة نجاح الدفع"
+
+msgid "The lesson"
+msgstr "الدرس"
+
+msgid "The lesson is locked"
+msgstr "الدرس مقفول"
+
+msgid "The video"
+msgstr "الفيديو"
+
+msgid "This page doesn't exist, or it moved."
+msgstr "هذه الصفحة غير موجودة، أو انتقلت."
+
+msgid "title (Arabic)"
+msgstr "العنوان (بالعربية)"
+
+msgid "title (English)"
+msgstr "العنوان (بالإنجليزية)"
+
+msgid "Track"
+msgstr "المسار"
+
+msgid "track"
+msgstr "المسار"
+
+msgid "Try a line of code"
+msgstr "جرّب سطر كود"
+
+msgid "UI/UX"
+msgstr "UI/UX"
+
+msgid "Under every video there is a discussion for that course's students. The instructor answers there."
+msgstr "تحت كل فيديو نقاش خاص بطلاب الكورس، والمدرّب يجيب هناك."
+
+msgid "Upload an MP4/WebM. It is streamed only to enrolled students."
+msgstr "ارفع ملف MP4 أو WebM. يُعرض فقط للطلاب المشتركين."
+
+msgid "Use 0 for a free course, or at least $0.50."
+msgstr "اكتب 0 لكورس مجاني، أو 0.50 دولار على الأقل."
+
+msgid "Used in the address, e.g. intro-to-python"
+msgstr "يُستخدم في الرابط، مثل intro-to-python"
+
+msgid "video file"
+msgstr "ملف الفيديو"
+
+msgid "video link"
+msgstr "رابط الفيديو"
+
+msgid "Watch the lesson"
+msgstr "شاهد الدرس"
+
+msgid "We couldn't reach the payment provider. Please try again."
+msgstr "تعذّر الوصول إلى مزوّد الدفع. حاول مرة أخرى."
+
+msgid "Web"
+msgstr "الويب"
+
+msgid "web address"
+msgstr "رابط الصفحة"
+
+msgid "Welcome back"
+msgstr "مرحبًا بعودتك"
+
+msgid "What if the payment is still processing?"
+msgstr "ماذا لو كان الدفع ما زال قيد المعالجة؟"
+
+msgid "What you'll build"
+msgstr "ما الذي ستبنيه"
+
+msgid "Who can see the course after I buy it?"
+msgstr "من يرى الكورس بعد أن أشتريه؟"
+
+msgid "Write something first."
+msgstr "اكتب شيئًا أولًا."
+
+msgid "Write your first line"
+msgstr "اكتب أول سطر لك"
+
+msgid "Yes: %(title)s is free. Enrol with one click and see how a Madar course works."
+msgstr "نعم: كورس %(title)s مجاني. اشترك بضغطة واحدة وشوف كيف يعمل كورس مدار."
+
+msgid "You ask under the video"
+msgstr "تسأل تحت الفيديو"
+
+msgid "You build the thing"
+msgstr "تبني الشيء بنفسك"
+
+msgid "You own this course. The lesson and the discussion are open."
+msgstr "هذا الكورس لك. الدرس والنقاش مفتوحان."
+
+msgid "You pay once"
+msgstr "تدفع مرة واحدة"
+
+msgid "You pick one course"
+msgstr "تختار كورسًا واحدًا"
+
+msgid "You watch the lesson"
+msgstr "تشاهد الدرس"
+
+msgid "You're posting a little fast — give it a few seconds."
+msgstr "أنت تنشر بسرعة قليلًا — انتظر بضع ثوانٍ."
+
+msgid "Your comment"
+msgstr "تعليقك"
+
+msgid "Your first pass is free"
+msgstr "تذكرتك الأولى مجانية"
+
+msgid "Your name"
+msgstr "اسمك"
+
+msgid "Your payment is processing"
+msgstr "دفعتك قيد المعالجة"
+
+msgid "Your reply"
+msgstr "ردّك"
+
+msgid "Yours"
+msgstr "لك"
+
+msgid "Staff only"
+msgstr "للفريق فقط"
+
+msgid "This area is for the academy's staff."
+msgstr "هذا القسم مخصّص لفريق الأكاديمية."

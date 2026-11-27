@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+{% block content %}
+  <article class="article">
+    {% if post.cover_url %}<img class="article__cover" src="{{ post.cover_url }}" alt="" width="1600" height="686">{% endif %}
+    <div class="article__sheet">
+      <a href="{% url 'blog:list' %}">{% translate "Journal" %}</a>
+      <h1>{{ post.title }}</h1>
+      <p class="article__lead">{{ post.excerpt }}</p>
+      <p class="help"><time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j F Y" }}</time> · {% blocktranslate with n=post.reading_minutes %}{{ n }} min read{% endblocktranslate %}</p>
+      <div class="article__body">{{ post.body|linebreaks }}</div>
+    </div>
+  </article>
+  {% if more %}
+    <section class="section wrap">
+      <h2 class="related-title">{% translate "Keep reading" %}</h2>
+      <div class="posts">
+        {% for other in more %}
+          <a class="post-card" href="{{ other.get_absolute_url }}">
+            {% if other.cover_url %}<img src="{{ other.cover_url }}" alt="" width="800" height="500" loading="lazy" decoding="async">{% endif %}
+            <div class="post-card__text"><h2>{{ other.title }}</h2></div>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

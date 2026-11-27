@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "My courses" %}{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <h1 data-rise>{% translate "My courses" %}</h1>
+  </header>
+  <div class="wrap">
+    {% if enrollments %}
+      <div class="passes">
+        {% for enrollment in enrollments %}
+          {% include "partials/_course_card.html" with course=enrollment.course owned=True i=forloop.counter0 %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <p>{% translate "No courses yet. Pick one to get started." %}</p>
+        <a class="btn empty__action" href="{% url 'courses:list' %}">{% translate "Browse all courses" %}</a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

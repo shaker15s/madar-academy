@@ -1,0 +1,15 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+test_media/
+.taste-skill/
+.claude/
+# working notes (design tooling), not part of the app
+PRODUCT.md
+progress.md
+lessons.md
+.impeccable/

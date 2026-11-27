@@ -1,0 +1,30 @@
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}" dir="{{ TEXT_DIR }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "Programming courses that open for you" %}{% endblock %} · {% translate "Madar" %}</title>
+  <meta name="description" content="{% block description %}{% translate 'Madar is an online programming academy in Arabic and English. Buy a course once and it opens for you: the lesson, and a discussion with the instructor.' %}{% endblock %}">
+  <meta name="theme-color" content="#0e1322">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+
+  {# Readex Pro covers Arabic and Latin in one family; JetBrains Mono is for code only. #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {# Mark JS as available before first paint, so entrance animations never flash. #}
+  <script>document.documentElement.classList.add("js")</script>
+  <script defer src="{% static 'js/app.js' %}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+  {% include "partials/_header.html" %}
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/_footer.html" %}
+  {% include "partials/_messages.html" %}
+</body>
+</html>

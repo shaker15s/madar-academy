@@ -1,0 +1,2264 @@
+/* ==========================================================================
+   Madar · مدار — stylesheet
+   --------------------------------------------------------------------------
+   Idea: a course is a PASS. You buy it once, it admits you alone, and its
+   stub tears off when it opens. Every surface is a piece of that stationery:
+   paper shapes with real edges (notches, perforations, scallops) on a
+   night-navy ground.
+
+   Contents
+     1. Tokens     colours, type scale, spacing, motion
+     2. Base       reset, typography, browser surfaces
+     3. Layout     page frame, header, footer
+     4. Objects    button, pass, form field, tag, message
+     5. Home       hero, course passes, live editor, journey, journal, FAQ, CTA
+     6. Pages      course, discussion, catalogue, article, auth, dashboard
+     7. Motion     entrances, crossfade, unlock moment, reduced motion
+
+   Conventions
+     - Logical properties only (inline-start/end, block-start/end), so Arabic
+       (RTL) and English (LTR) share every rule. The code editor is the one
+       deliberate exception: code is always left-to-right.
+     - Class names follow block__element--modifier.
+     - Every colour comes from a token; hover states keep text contrast.
+   ========================================================================== */
+
+
+/* 1. Tokens ================================================================ */
+
+:root {
+  /* Ground: the page itself (people learn to code at night, after work). */
+  --ground: #0e1322;
+  --ground-2: #161c2e;
+  --ground-ink: #e8ecf4;
+  --ground-muted: #a3acc0;
+
+  /* Paper: every pass, card and panel that sits on the ground. */
+  --paper: #eef0ea;
+  --paper-2: #e2e5dd;
+  --paper-3: #d6dacf;
+  --ink: #11151f;
+  --ink-2: #252b3a;
+  --muted: #3e4656;
+
+  /* Field tints for whole sections. */
+  --mint: #d5f2e0;
+  --sky: #dce8f4;
+
+  /* Accent: terminal green, kept for actions. */
+  --accent: #1fbf68;
+  --accent-hover: #46d686;
+  --accent-ink: #08110c;
+  --danger: #b3261e;
+
+  /* Type: one family for Arabic and Latin; a mono face only inside code. */
+  --face: "Readex Pro", system-ui, sans-serif;
+  --face-code: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Five sizes, no more. */
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --step-display: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);
+
+  /* Space */
+  --margin: clamp(20px, 2.2vw, 32px);   /* the one pair of outer margins */
+  --gap: clamp(12px, 1.4vw, 20px);
+  --section: clamp(88px, 10vw, 160px);  /* space between sections */
+  --header-h: 68px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1); /* exponential ease-out */
+  --fast: 180ms;
+  --slow: 900ms;
+}
+
+
+/* 2. Base ================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* `hidden` always wins, even over components that set display: grid/flex. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  scrollbar-color: var(--muted) var(--ground);
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ground-ink);
+  font: 400 var(--step-body) / 1.6 var(--face);
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(ar) body {
+  line-height: 1.75; /* Arabic needs more air between lines */
+}
+
+main {
+  flex: 1;
+}
+
+img,
+video,
+svg,
+iframe {
+  display: block;
+  max-inline-size: 100%;
+}
+
+img {
+  block-size: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+:lang(ar) :is(h1, h2, h3) {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--fast), color var(--fast);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+code,
+pre {
+  font-family: var(--face-code);
+  font-size: 0.9em;
+}
+
+/* Browser surfaces carry the design too. */
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+input,
+textarea {
+  caret-color: var(--accent);
+}
+
+/* Anything made of paper switches to dark ink. */
+:is(.pass, .panel, .plate, .faq, .note, .post-card, .postcard, .stat, .empty, .cta__card, .article__sheet) {
+  color: var(--ink);
+}
+
+/* Utilities */
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums; /* digits line up in prices */
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: var(--margin);
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.skip-link:focus {
+  inset-block-start: 12px;
+}
+
+/* Grid and flex children may shrink below their content. Without this, one
+   long line of code or a wide row makes the whole page wider than a phone. */
+:is(.hero, .plate, .faq, .cta, .course, .auth, .journal__stage, .posts, .passes,
+    .dash__grid, .stats, .page-head) > * {
+  min-inline-size: 0;
+}
+
+
+/* 3. Layout ================================================================ */
+
+.wrap {
+  padding-inline: var(--margin);
+}
+
+.section {
+  padding-block-start: var(--section);
+}
+
+/* Header: wordmark, a few links, the language switch, one action. */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background: var(--ground);
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  block-size: var(--header-h);
+  padding-inline: var(--margin);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.wordmark svg {
+  inline-size: 30px;
+  block-size: 30px;
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-inline-start: auto;
+}
+
+/* Nav links: an underline that grows from the start edge on hover. */
+.nav a {
+  padding-block: 6px;
+  font-size: var(--step-small);
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat;
+  background-position: 0 100%;
+  background-size: 0 2px;
+  transition: background-size 300ms var(--ease);
+}
+
+[dir="rtl"] .nav a {
+  background-position: 100% 100%;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  background-size: 100% 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-actions form {
+  margin: 0;
+}
+
+/* Language switch: two filled tabs; the current language is the dark one. */
+.lang {
+  display: inline-flex;
+}
+
+.lang button {
+  min-inline-size: 44px;
+  block-size: 40px;
+  border: 0;
+  background: var(--paper-2);
+  color: var(--ink);
+  font: 600 var(--step-small) / 1 var(--face);
+  cursor: pointer;
+  transition: background var(--fast);
+}
+
+.lang button:hover {
+  background: var(--paper);
+}
+
+.lang button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: default;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .nav-toggle {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 0;
+    background: var(--paper-2);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 8px var(--margin) 20px;
+    background: var(--paper);
+    color: var(--ink);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--fast), visibility 0s var(--fast);
+  }
+
+  .site-header.is-open .nav {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  .nav a {
+    padding-block: 14px;
+    font-size: var(--step-lead);
+    background: none;
+  }
+
+  .header-actions {
+    margin-inline-start: auto;
+  }
+
+  .header-actions .btn--quiet {
+    display: none;
+  }
+}
+
+/* Footer: the back of the pass — a paper panel with a scalloped top edge. */
+.site-footer {
+  padding: var(--section) var(--margin) var(--margin);
+}
+
+.postcard {
+  position: relative;
+  max-inline-size: 1240px;
+  margin-inline: auto;
+  padding: 72px clamp(20px, 5vw, 72px) 28px;
+  background: var(--paper);
+  /* Scallops: a row of round bites taken out of the top edge. */
+  -webkit-mask: radial-gradient(circle at 50% 0, transparent 22px, #000 23px) 0 0 / 64px 100% repeat-x;
+  mask: radial-gradient(circle at 50% 0, transparent 22px, #000 23px) 0 0 / 64px 100% repeat-x;
+}
+
+.postcard__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: start;
+  gap: 48px;
+}
+
+.postcard h2 {
+  font-size: var(--step-head);
+}
+
+
+.postcard__links {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step-lead);
+}
+
+.postcard__links a {
+  text-decoration: none;
+}
+
+.postcard__links a:hover {
+  text-decoration: underline;
+}
+
+.postcard__stamp {
+  position: absolute;
+  inset-block-start: -24px;
+  inset-inline-end: 0;
+  inline-size: 92px;
+  padding: 6px;
+  background: var(--paper-2);
+  rotate: 4deg;
+}
+
+.postcard__stamp img {
+  inline-size: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.postcard__imprint {
+  margin-block-start: 56px;
+  text-align: center;
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .postcard__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .postcard__stamp {
+    inset-block-start: -40px;
+    inline-size: 64px;
+  }
+}
+
+
+/* 4. Objects =============================================================== */
+
+/* Buttons: one square shape. Each variant's hover keeps its text readable. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-block-size: 52px;
+  padding: 0 26px;
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 var(--step-body) / 1 var(--face);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast), transform var(--fast) var(--ease);
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn[aria-busy="true"] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.btn .icon {
+  inline-size: 20px;
+  block-size: 20px;
+  transition: translate 300ms var(--ease);
+}
+
+/* Arrows nudge toward the reading direction on hover. */
+.btn:hover .flip {
+  translate: 4px 0;
+}
+
+[dir="rtl"] .btn:hover .flip {
+  translate: -4px 0;
+}
+
+/* Dark button on paper: turns green on hover, text switches with it. */
+.btn--ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--ink:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Light button: one shade brighter on hover. */
+.btn--quiet {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.btn--quiet:hover {
+  background: var(--paper);
+}
+
+.btn--small {
+  min-block-size: 40px;
+  padding: 0 16px;
+  font-size: var(--step-small);
+}
+
+.btn--block {
+  inline-size: 100%;
+}
+
+/* Arrows and chevrons point the reading direction. */
+[dir="rtl"] .flip {
+  scale: -1 1;
+}
+
+/* A text-only button (Reply, Delete). */
+.link-btn {
+  min-block-size: 32px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--step-small);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--ink);
+}
+
+.icon {
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+}
+
+/* The pass: paper with a round notch bitten from each side at the tear line.
+   --tear says how far down the notch sits; the stub lives below it. */
+.pass {
+  --tear: 72%;
+  position: relative;
+  background: var(--paper);
+  -webkit-mask:
+    radial-gradient(circle at 0 var(--tear), transparent 16px, #000 17px) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% var(--tear), transparent 16px, #000 17px) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 var(--tear), transparent 16px, #000 17px) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% var(--tear), transparent 16px, #000 17px) 100% 0 / 51% 100% no-repeat;
+}
+
+/* The dotted tear line between a pass and its stub. */
+.perforation {
+  block-size: 0;
+  margin-inline: 24px;
+  border-block-start: 4px dotted var(--ground);
+}
+
+/* Form fields: `.field` or any input inside `.form` (Django's own forms included). */
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.field,
+.form :is(input:not([type="checkbox"], [type="hidden"], [type="file"]), select, textarea) {
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper-2);
+  color: var(--ink);
+  font: inherit;
+  transition: background var(--fast), box-shadow var(--fast);
+}
+
+.field:hover,
+.form :is(input, select, textarea):hover {
+  background: var(--paper-3);
+}
+
+.field:focus,
+.form :is(input, select, textarea):focus {
+  outline: none;
+  background: #fff;
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+textarea.field {
+  min-block-size: 120px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+input[type="file"] {
+  font: inherit;
+  font-size: var(--step-small);
+}
+
+.label {
+  display: block;
+  margin-block-end: 6px;
+  font-size: var(--step-small);
+  font-weight: 600;
+}
+
+.help {
+  margin-block-start: 6px;
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+.help ul {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+.errors {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--danger);
+  font-size: var(--step-small);
+  font-weight: 600;
+}
+
+.form-row--check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-row--check input {
+  inline-size: 22px;
+  block-size: 22px;
+  accent-color: var(--accent);
+}
+
+/* Tags: small facts (level, length, state). */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: var(--step-small);
+  line-height: 1;
+}
+
+.tag--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Flash messages float above the page: the one place a shadow is earned. */
+.messages {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline: 0;
+  z-index: 80;
+  display: grid;
+  gap: 8px;
+  inline-size: min(92vw, 480px);
+  margin-inline: auto;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 32px -12px rgb(0 0 0 / 0.5);
+  animation: rise 600ms var(--ease) both;
+}
+
+.message--error {
+  background: var(--danger);
+  color: #fff;
+}
+
+.message button {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  margin-inline-start: auto;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.empty {
+  padding: 28px;
+  background: var(--paper-2);
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty__action {
+  margin-block-start: 16px;
+}
+
+
+/* 5. Home ================================================================== */
+
+/* Section heading row: the title at the start, an optional action at the end. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-block-end: 40px;
+}
+
+.head h2 {
+  max-inline-size: 16ch;
+  font-size: var(--step-head);
+}
+
+
+/* Hero: the academy's admission card beside photographs that slowly change. */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  min-block-size: calc(100svh - var(--header-h) - var(--margin));
+  padding-inline: var(--margin);
+}
+
+.hero__card {
+  --tear: calc(100% - 78px);
+  display: flex;
+  flex-direction: column;
+  padding-block-end: 28px;
+  text-align: center;
+}
+
+/* The ticket's printed stripe: hard colour stops draw bars, not a fade. */
+.hero__stripe {
+  block-size: 56px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 28px, transparent 28px 56px);
+}
+
+.hero__body {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 48px clamp(20px, 4vw, 64px);
+}
+
+.hero__mark {
+  inline-size: clamp(72px, 9vw, 120px);
+  color: var(--accent);
+}
+
+.hero h1 {
+  max-inline-size: 14ch;
+  font-size: clamp(2.6rem, 1.2rem + 3.4vw, 4.6rem);
+}
+
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  padding-block-start: 24px;
+  font-size: var(--step-small);
+}
+
+.hero__photo {
+  position: sticky;
+  inset-block-start: var(--header-h);
+  block-size: calc(100svh - var(--header-h) - var(--margin));
+  overflow: hidden;
+  background: var(--ground-2);
+}
+
+.hero__photo img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 880px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-block-size: 0;
+  }
+
+  .hero__photo {
+    position: relative;
+    inset: auto;
+    order: -1;
+    block-size: 48svh;
+  }
+
+  .hero__card {
+    z-index: 1;
+    margin-block-start: -24px; /* the card overlaps the photo's bottom edge */
+  }
+
+  .hero__stripe {
+    block-size: 40px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 10vw, 3.4rem);
+  }
+}
+
+/* Course passes: one ticket per course. */
+.passes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 28px var(--gap);
+}
+
+.course-pass {
+  --tear: calc(100% - 74px);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition: transform 500ms var(--ease);
+}
+
+.course-pass:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+}
+
+.course-pass__photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: 14px 14px 0;
+  overflow: hidden;
+  background: var(--ground-2);
+}
+
+.course-pass__photo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.course-pass:hover .course-pass__photo img {
+  transform: scale(1.05);
+}
+
+.course-pass__state {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+}
+
+.course-pass__body {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 20px 24px 24px;
+}
+
+.course-pass__body h3 {
+  font-size: var(--step-lead);
+  line-height: 1.15;
+}
+
+:lang(ar) .course-pass__body h3 {
+  line-height: 1.45;
+}
+
+
+.course-pass__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.course-pass__stub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px 22px;
+  font-size: var(--step-small);
+}
+
+.course-pass__price {
+  font-size: var(--step-lead);
+  font-weight: 600;
+}
+
+/* The plate: pick a track, type your name, run the first line of the course. */
+.plate {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  min-block-size: 80svh;
+  padding: clamp(24px, 4vw, 56px);
+  background: var(--mint);
+}
+
+.plate__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  block-size: 100%;
+}
+
+.plate__text h2 {
+  font-size: var(--step-head);
+}
+
+
+.plate__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.plate__actions .btn {
+  min-block-size: 64px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tabs button {
+  padding: 12px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 var(--step-body) / 1 var(--face);
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.tabs button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 880px) {
+  .plate {
+    grid-template-columns: 1fr;
+    min-block-size: 0;
+  }
+
+  .plate__text {
+    block-size: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .tabs {
+    flex-wrap: nowrap;
+  }
+
+  .tabs button {
+    padding: 12px;
+    font-size: var(--step-small);
+  }
+}
+
+/* The editor is a real interface fragment with its own conventions:
+   code font, line numbers, and always left-to-right. */
+.editor {
+  direction: ltr;
+  text-align: left;
+  background: #1d221a;
+  color: #e6e7dc;
+  font-size: clamp(0.85rem, 0.8rem + 0.25vw, 1rem);
+  line-height: 1.75;
+}
+
+/* Only the code and its printed output use the code face; the chrome uses the text face. */
+.editor__code,
+.editor__out-text {
+  font-family: var(--face-code);
+}
+
+.editor .icon {
+  display: inline-block;
+  inline-size: 16px;
+  block-size: 16px;
+  vertical-align: -3px;
+}
+
+.editor__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: #151912;
+  color: #a9b19c;
+  font-size: 0.85em;
+}
+
+.editor__file {
+  color: #e6e7dc;
+}
+
+.editor__code {
+  margin: 0;
+  padding: 22px 22px 22px 0;
+  overflow-x: auto;
+  white-space: pre;
+  counter-reset: line;
+}
+
+.editor__code .ln {
+  position: relative;
+  display: block;
+  padding-left: 56px;
+}
+
+.editor__code .ln::before {
+  counter-increment: line;
+  content: counter(line);
+  position: absolute;
+  left: 0;
+  inline-size: 40px;
+  text-align: right;
+  color: #5e6853;
+}
+
+/* On phones, long lines wrap instead of hiding past the screen edge. */
+@media (max-width: 560px) {
+  .editor__code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.editor .s { color: #e8b98c; } /* string  */
+.editor .c { color: #8d977f; } /* comment */
+
+.editor__out {
+  min-block-size: 92px;
+  padding: 16px 22px 22px;
+  background: #151912;
+}
+
+.editor__out-label {
+  color: #8d977f;
+  font-size: 0.85em;
+}
+
+.editor__out-text {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext; /* an Arabic name prints in its own direction */
+  color: #f3f3ea;
+}
+
+.editor__out-text.is-fresh {
+  animation: type-in 700ms steps(24) both;
+}
+
+/* Journey: a horizontal row of moments, dragged or stepped with buttons. */
+.journey__top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.journey__top h2 {
+  font-size: var(--step-head);
+}
+
+.journey__btns {
+  display: flex;
+  gap: 6px;
+}
+
+.journey__btns button {
+  display: grid;
+  place-items: center;
+  inline-size: 52px;
+  block-size: 52px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background var(--fast);
+}
+
+.journey__btns button:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.journey__bar {
+  block-size: 6px;
+  margin-block: 24px 32px;
+  background: var(--ground-2);
+}
+
+.journey__bar span {
+  display: block;
+  inline-size: 0;
+  block-size: 100%;
+  background: var(--accent);
+  transition: inline-size 300ms var(--ease);
+}
+
+.journey__row {
+  display: flex;
+  gap: 32px;
+  margin-inline: calc(var(--margin) * -1);
+  padding-inline: var(--margin);
+  padding-block-end: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margin); /* cards snap to the page margin */
+  scrollbar-width: none;
+}
+
+.journey__row::-webkit-scrollbar {
+  display: none;
+}
+
+.moment {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+.moment h3 {
+  font-size: var(--step-lead);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+
+/* --drop varies per card, so the photos rise and fall along the row. */
+.moment img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
+  margin-block-start: var(--drop, 80px);
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .journey__btns {
+    display: none;
+  }
+
+  .moment {
+    flex-basis: 72vw;
+  }
+
+  .moment img {
+    margin-block-start: calc(var(--drop, 80px) / 2.5);
+  }
+}
+
+/* Journal: a grid of notes. With JS on desktop it becomes a shelf where the
+   open note is wide and the others fold into spines (see app.js initDeck). */
+.journal__stage {
+  display: grid;
+  gap: 28px;
+}
+
+.journal__stage h2 {
+  font-size: var(--step-head);
+}
+
+.deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 12px;
+}
+
+.note {
+  flex: 0 0 min(620px, 60vw);
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding: 32px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: flex-basis 700ms var(--ease);
+}
+
+.note:nth-child(3n + 1) { background: var(--paper); }
+.note:nth-child(3n + 2) { background: var(--sky); }
+.note:nth-child(3n + 3) { background: var(--mint); }
+
+.note h3 {
+  font-size: clamp(1.3rem, 1rem + 1vw, 2rem);
+  line-height: 1.1;
+}
+
+:lang(ar) .note h3 {
+  line-height: 1.45;
+}
+
+
+.note__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-start: auto;
+  padding-block-start: 20px;
+  font-size: var(--step-small);
+}
+
+.journal__foot {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* The pinned shelf (added by JS). */
+.journal.is-pinned {
+  block-size: 300svh;
+}
+
+.journal.is-pinned .journal__stage {
+  position: sticky;
+  inset-block-start: calc(var(--header-h) + 40px);
+}
+
+.journal.is-pinned .deck {
+  display: flex;
+  block-size: 380px;
+  overflow: hidden;
+}
+
+.journal.is-pinned .note :is(h3, p, .note__foot) {
+  min-inline-size: 520px; /* text keeps its width while the card folds */
+  max-inline-size: 520px;
+}
+
+.note.is-spine {
+  flex-basis: 120px;
+  cursor: pointer;
+}
+
+/* FAQ: questions beside a tall photograph with a square one tipped onto it. */
+.faq {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(24px, 5vw, 80px);
+  padding: clamp(28px, 5vw, 72px);
+  background: var(--sky);
+}
+
+.faq h2 {
+  font-size: var(--step-head);
+}
+
+.faq__facts {
+  display: grid;
+  gap: 6px;
+  margin: 24px 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.faq__facts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.faq details {
+  padding-block: 14px;
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-block-size: 44px;
+  font-size: var(--step-lead);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary:hover {
+  color: var(--muted);
+}
+
+.faq summary .icon {
+  transition: rotate 300ms var(--ease);
+}
+
+.faq details[open] summary .icon {
+  rotate: 180deg;
+}
+
+.faq details p {
+  max-inline-size: 52ch;
+  margin-block-start: 10px;
+  color: var(--muted);
+}
+
+.faq__cta {
+  margin-block-start: 24px;
+}
+
+.faq__photos {
+  position: relative;
+  align-self: start;
+  margin-block-start: clamp(-72px, -5vw, -28px); /* bleeds off the top edge */
+}
+
+.faq__photos .tall {
+  inline-size: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.faq__photos .small {
+  position: absolute;
+  inset-block-end: -40px;
+  inset-inline-start: -40px;
+  inline-size: 36%;
+  aspect-ratio: 1;
+  border: 8px solid var(--sky);
+  object-fit: cover;
+}
+
+@media (max-width: 880px) {
+  .faq {
+    grid-template-columns: 1fr;
+  }
+
+  .faq__photos {
+    order: -1;
+    margin: 0;
+  }
+
+  .faq__photos .small {
+    inset-inline: auto -8px;
+  }
+}
+
+/* CTA: a reply card lying on a dark field, tilted and cropped by the edge. */
+.cta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  align-items: end;
+  gap: 32px;
+  min-block-size: 72svh;
+  padding: clamp(40px, 6vw, 96px) clamp(24px, 5vw, 72px) 0;
+  overflow: hidden;
+  background: var(--ground-2);
+}
+
+.cta__side {
+  display: grid;
+  gap: 24px;
+  padding-block-end: 64px;
+}
+
+
+.cta__video {
+  inline-size: 100%;
+  max-block-size: 52svh;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.cta__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  justify-self: end;
+  inline-size: min(100%, 620px);
+  aspect-ratio: 7 / 5;
+  padding: 48px;
+  background: var(--paper);
+  text-align: center;
+  rotate: -2deg;
+  translate: 0 60px;
+}
+
+.cta__card h2 {
+  font-size: var(--step-head);
+}
+
+.cta__facts {
+  color: var(--muted);
+}
+
+.cta__card .btn {
+  min-block-size: 58px;
+}
+
+@media (max-width: 880px) {
+  .cta {
+    grid-template-columns: 1fr;
+  }
+
+  .cta__side {
+    padding: 0;
+  }
+
+  .cta__video {
+    aspect-ratio: 16 / 9;
+  }
+
+  .cta__card {
+    justify-self: stretch;
+    aspect-ratio: auto;
+    padding: 32px 24px;
+    rotate: -1deg;
+    translate: 0 40px;
+  }
+}
+
+
+/* 6. Pages ================================================================= */
+
+/* Shared page heading (catalogue, journal, my courses). */
+.page-head {
+  padding: clamp(32px, 6vw, 96px) var(--margin) 48px;
+}
+
+.page-head h1 {
+  font-size: var(--step-display);
+}
+
+
+
+/* Paper panels (course details, discussion, dashboard). */
+.panel {
+  padding: clamp(20px, 3vw, 40px);
+  background: var(--paper);
+}
+
+.panel h2 {
+  margin-block-end: 16px;
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem);
+}
+
+.panel__count {
+  color: var(--muted);
+}
+
+/* Course page: the pass on one side, the lesson on the other. */
+.course {
+  display: grid;
+  grid-template-columns: minmax(320px, 5fr) 7fr;
+  align-items: start;
+  gap: 12px;
+  padding-inline: var(--margin);
+}
+
+.course__pass {
+  --tear: 74%;
+  position: sticky;
+  inset-block-start: calc(var(--header-h) + 12px);
+  display: flex;
+  flex-direction: column;
+}
+
+.course__head {
+  display: grid;
+  gap: 18px;
+  padding: 32px clamp(20px, 3vw, 40px) 28px;
+}
+
+.course__head h1 {
+  font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.6rem);
+}
+
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 8px 32px;
+  margin: 0;
+}
+
+.facts dt {
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.course__stub {
+  display: grid;
+  gap: 14px;
+  padding: 22px clamp(20px, 3vw, 40px) 28px;
+}
+
+.course__price {
+  font-size: var(--step-head);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.course__stub ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step-small);
+}
+
+.course__stub li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.course__stub form {
+  margin: 0;
+}
+
+.course__main {
+  display: grid;
+  gap: 12px;
+}
+
+.player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0f120d;
+}
+
+.player video,
+.player iframe {
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.player--locked img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: grayscale(0.6) brightness(0.42);
+}
+
+.player__veil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  color: var(--paper);
+  text-align: center;
+}
+
+.player__veil h2 {
+  font-size: var(--step-head);
+}
+
+
+.lock-seal {
+  display: grid;
+  place-items: center;
+  inline-size: 76px;
+  block-size: 76px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.lock-seal .icon {
+  inline-size: 32px;
+  block-size: 32px;
+}
+
+.prose {
+  max-inline-size: 68ch;
+  color: var(--muted);
+}
+
+.prose p + p {
+  margin-block-start: 1em;
+}
+
+.outline {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lesson;
+}
+
+.outline-title {
+  margin-block-start: 24px;
+}
+
+.outline li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--paper-2);
+}
+
+.outline li::before {
+  counter-increment: lesson;
+  content: counter(lesson);
+  min-inline-size: 1.4em;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .course {
+    grid-template-columns: 1fr;
+  }
+
+  .course__pass {
+    position: relative;
+    inset: auto;
+  }
+}
+
+/* Discussion under the video. */
+.composer {
+  display: grid;
+  gap: 10px;
+}
+
+.composer--reply {
+  margin-block-start: 10px;
+}
+
+.composer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.thread {
+  display: grid;
+  gap: 22px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thread-empty {
+  margin-block-start: 20px;
+}
+
+.comment {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  scroll-margin-block-start: calc(var(--header-h) + 24px);
+}
+
+/* Each author gets a steady hue from their id (set inline as --h). */
+.avatar {
+  --h: 120;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  background: hsl(var(--h) 22% 72%);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.comment__body {
+  padding: 14px 18px;
+  background: var(--paper-2);
+  transition: background var(--slow);
+}
+
+/* The comment you just posted (linked by #comment-N) is highlighted. */
+.comment:target > div > .comment__body {
+  background: var(--mint);
+}
+
+.comment__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  font-size: var(--step-small);
+}
+
+.comment__head strong {
+  font-size: var(--step-body);
+}
+
+.comment__text {
+  margin-block: 6px 8px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.comment__actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.comment__actions form {
+  margin: 0;
+}
+
+/* Replies: indented, with a thick rule on the start side. */
+.replies {
+  display: grid;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  padding-inline-start: 18px;
+  border-inline-start: 4px solid var(--paper-2);
+  list-style: none;
+}
+
+.replies .comment {
+  grid-template-columns: 34px 1fr;
+}
+
+.replies .avatar {
+  inline-size: 34px;
+  block-size: 34px;
+  font-size: 0.95rem;
+}
+
+/* Journal list and article. */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  text-decoration: none;
+  transition: transform 500ms var(--ease);
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+}
+
+.post-card img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.post-card__text {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 24px;
+}
+
+.post-card h2 {
+  font-size: var(--step-lead);
+  line-height: 1.2;
+}
+
+:lang(ar) .post-card h2 {
+  line-height: 1.5;
+}
+
+.post-card p,
+.post-card__meta {
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+/* The newest article leads, two columns wide. */
+.post-card--lead {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+}
+
+.post-card--lead img {
+  block-size: 100%;
+  aspect-ratio: auto;
+}
+
+.post-card--lead h2 {
+  font-size: var(--step-head);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 24px;
+}
+
+.related-title {
+  margin-block-end: 32px;
+  font-size: var(--step-head);
+}
+
+@media (max-width: 960px) {
+  .posts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .posts {
+    grid-template-columns: 1fr;
+  }
+
+  .post-card--lead {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+  }
+}
+
+.article {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 68ch) 1fr;
+  padding-inline: var(--margin);
+}
+
+.article > * {
+  grid-column: 2;
+}
+
+.article__cover {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  aspect-ratio: 21 / 9;
+  margin-block-end: 12px;
+  object-fit: cover;
+}
+
+.article__sheet {
+  padding: clamp(24px, 5vw, 64px);
+  background: var(--paper);
+}
+
+.article h1 {
+  margin-block: 16px 20px;
+  font-size: clamp(2.2rem, 1.4rem + 3vw, 4.2rem);
+}
+
+.article__lead {
+  font-size: var(--step-lead);
+  color: var(--muted);
+}
+
+.article__body {
+  margin-block-start: 32px;
+}
+
+.article__body p + p {
+  margin-block-start: 1.1em;
+}
+
+/* Sign in / sign up: the pass beside a photograph. */
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  min-block-size: calc(100svh - var(--header-h) - var(--margin));
+  padding-inline: var(--margin);
+}
+
+.auth--single {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+
+.auth__card {
+  --tear: 86%;
+  display: grid;
+  align-content: center;
+  gap: 22px;
+  padding: clamp(28px, 5vw, 64px);
+}
+
+.auth__card h1 {
+  font-size: var(--step-head);
+}
+
+.auth__photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 880px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .auth__photo {
+    display: none;
+  }
+}
+
+/* Dashboard: a working screen — plain, precise; tables keep their rules. */
+.dash {
+  display: grid;
+  gap: 12px;
+  padding: 32px var(--margin) 0;
+}
+
+.dash__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-end: 20px;
+}
+
+.dash__top h1 {
+  font-size: var(--step-head);
+}
+
+.dash__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dash__side {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  padding: 22px;
+  background: var(--paper);
+}
+
+.stat span {
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+.stat strong {
+  display: block;
+  font-size: var(--step-head);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.dash__grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--step-small);
+}
+
+.table th {
+  padding: 10px 12px;
+  border-block-end: 2px solid var(--ink);
+  color: var(--muted);
+  font-weight: 600;
+  text-align: start;
+}
+
+.table td {
+  padding: 12px;
+  border-block-end: 1px solid var(--paper-3);
+}
+
+.dot {
+  display: inline-block;
+  inline-size: 9px;
+  block-size: 9px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.dot--on {
+  background: var(--accent);
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  align-items: start;
+  gap: 12px;
+}
+
+.form-layout aside {
+  position: sticky;
+  inset-block-start: calc(var(--header-h) + 12px);
+}
+
+.cover-preview {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+fieldset {
+  display: grid;
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-block-end: 8px;
+  padding: 0;
+  font-size: var(--step-lead);
+  font-weight: 600;
+}
+
+/* Links that sit on paper take the paper's ink; links on the ground stay light. */
+:is(.auth__card, .panel, .course__head) a {
+  color: inherit;
+}
+
+.dash > a {
+  color: var(--ground-ink);
+}
+
+@media (max-width: 960px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dash__grid,
+  .form-layout,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .form-layout aside {
+    position: static;
+  }
+}
+
+.not-found {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  min-block-size: 70svh;
+  padding: var(--margin);
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: clamp(5rem, 20vw, 14rem);
+  line-height: 1;
+}
+
+
+/* 7. Motion ================================================================ */
+
+/* Smooth anchor scrolling, unless the visitor asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Entrances: content is visible by default; JS opts each part into a
+   staggered rise (--i is its position in the group). */
+.js [data-rise] {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity var(--slow) var(--ease), translate var(--slow) var(--ease);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.js [data-rise].is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Signature move: the hero photographs crossfade like light shifting in a room. */
+.crossfade img {
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+}
+
+.crossfade img.is-on {
+  opacity: 1;
+}
+
+/* The unlock moment: the pass's stub tears away and the lesson comes into focus. */
+.unlock {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: rgb(14 19 34 / 0.88); /* --ground, translucent */
+  pointer-events: none;
+  animation: fade-out 500ms 2.3s var(--ease) forwards;
+}
+
+.unlock__pass {
+  --tear: calc(100% - 58px);
+  inline-size: min(84vw, 380px);
+  text-align: center;
+}
+
+.unlock__top {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 36px 28px 24px;
+}
+
+.unlock__top h2 {
+  font-size: var(--step-head);
+}
+
+.unlock__stub {
+  padding: 18px;
+  font-size: var(--step-small);
+  transform-origin: 0 0;
+  animation: tear 900ms 900ms var(--ease) both;
+}
+
+[dir="rtl"] .unlock__stub {
+  transform-origin: 100% 0;
+}
+
+.unlock .shackle {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: shackle 600ms 400ms var(--ease) both;
+}
+
+.is-unlocking .player {
+  animation: focus-in 1.2s 2s var(--ease) both;
+}
+
+@keyframes rise     { from { opacity: 0; translate: 0 16px; } }
+@keyframes fade-out { to   { opacity: 0; visibility: hidden; } }
+@keyframes tear     { to   { opacity: 0; transform: translateY(70px) rotate(9deg); } }
+@keyframes shackle  { to   { transform: translateY(-4px) rotate(30deg); } }
+@keyframes focus-in { from { opacity: 0.4; filter: blur(16px); } }
+@keyframes type-in  { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js [data-rise] {
+    opacity: 1;
+    translate: none;
+  }
+
+  .course-pass:hover,
+  .btn:hover {
+    transform: none;
+  }
+
+  /* Reduced motion still hears "it's yours": a calm hold, then a fade. */
+  .unlock {
+    animation: fade-out 400ms 1.6s linear forwards !important;
+  }
+}

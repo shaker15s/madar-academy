@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if object %}{% translate "Edit course" %}{% else %}{% translate "New course" %}{% endif %}{% endblock %}
+{% block content %}
+  <div class="dash">
+    <a href="{% url 'dashboard:overview' %}">{% translate "Dashboard" %}</a>
+    <div class="dash__top"><h1>{% if object %}{{ object.title }}{% else %}{% translate "New course" %}{% endif %}</h1></div>
+
+    {# multipart is required for the cover and video uploads. #}
+    <form method="post" enctype="multipart/form-data" class="form-layout">
+      {% csrf_token %}
+      <div class="panel form">
+        {% if form.non_field_errors %}<ul class="errors" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        <fieldset>
+          <legend>{% translate "Content" %}</legend>
+          <div class="split">{% include "dashboard/_field.html" with field=form.title_en %}{% include "dashboard/_field.html" with field=form.title_ar %}</div>
+          {% include "dashboard/_field.html" with field=form.slug %}
+          <div class="split">{% include "dashboard/_field.html" with field=form.tagline_en %}{% include "dashboard/_field.html" with field=form.tagline_ar %}</div>
+          <div class="split">{% include "dashboard/_field.html" with field=form.description_en %}{% include "dashboard/_field.html" with field=form.description_ar %}</div>
+          <div class="split">{% include "dashboard/_field.html" with field=form.outline_en %}{% include "dashboard/_field.html" with field=form.outline_ar %}</div>
+        </fieldset>
+        <fieldset>
+          <legend>{% translate "Details" %}</legend>
+          <div class="split">{% include "dashboard/_field.html" with field=form.instructor %}{% include "dashboard/_field.html" with field=form.level %}</div>
+          <div class="split">{% include "dashboard/_field.html" with field=form.price %}{% include "dashboard/_field.html" with field=form.duration_minutes %}</div>
+        </fieldset>
+        <fieldset>
+          <legend>{% translate "The video" %}</legend>
+          {% include "dashboard/_field.html" with field=form.video_file %}
+          {% include "dashboard/_field.html" with field=form.video_url %}
+        </fieldset>
+        <button class="btn" type="submit">{% translate "Save course" %}</button>
+      </div>
+      <aside class="panel form">
+        {% if object %}<img src="{{ object.cover_url }}" alt="" width="640" height="400" class="cover-preview">{% endif %}
+        {% include "dashboard/_field.html" with field=form.track %}
+        {% include "dashboard/_field.html" with field=form.cover %}
+        <div class="form-row--check">{{ form.is_published }}<label for="{{ form.is_published.id_for_label }}">{{ form.is_published.label }}</label></div>
+      </aside>
+    </form>
+  </div>
+{% endblock %}

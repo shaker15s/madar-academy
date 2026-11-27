@@ -1,0 +1,44 @@
+{% load i18n icons %}
+{% get_current_language as LANG %}
+{% with section=request.resolver_match.namespace %}
+<header class="site-header" data-header>
+  <div class="site-header__bar">
+    <a class="wordmark" href="{% url 'core:home' %}" aria-label="{% translate 'Madar — home' %}">
+      {% include "partials/_mark.html" %}
+      <span>{% translate "Madar" %}</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="{% translate 'Main' %}">
+      <a href="{% url 'courses:list' %}" {% if section == 'courses' %}aria-current="page"{% endif %}>{% translate "Courses" %}</a>
+      <a href="{% url 'blog:list' %}" {% if section == 'blog' %}aria-current="page"{% endif %}>{% translate "Journal" %}</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'accounts:learning' %}" {% if section == 'accounts' %}aria-current="page"{% endif %}>{% translate "My courses" %}</a>
+        {% if user.is_staff %}<a href="{% url 'dashboard:overview' %}" {% if section == 'dashboard' %}aria-current="page"{% endif %}>{% translate "Dashboard" %}</a>{% endif %}
+      {% endif %}
+    </nav>
+
+    <div class="header-actions">
+      {# Django's set_language view swaps /ar/ ↔ /en/ and keeps you on the same page. #}
+      <form class="lang" action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" name="language" value="ar" lang="ar" aria-pressed="{% if LANG == 'ar' %}true{% else %}false{% endif %}">عربي</button>
+        <button type="submit" name="language" value="en" lang="en" aria-pressed="{% if LANG == 'en' %}true{% else %}false{% endif %}">EN</button>
+      </form>
+      {% if user.is_authenticated %}
+        <form action="{% url 'accounts:logout' %}" method="post">
+          {% csrf_token %}
+          <button class="btn btn--quiet btn--small" type="submit">{% translate "Sign out" %}</button>
+        </form>
+      {% else %}
+        <a class="btn btn--quiet btn--small" href="{% url 'accounts:login' %}">{% translate "Sign in" %}</a>
+        <a class="btn btn--small" href="{% url 'accounts:signup' %}">{% translate "Join" %}</a>
+      {% endif %}
+    </div>
+
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="{% translate 'Menu' %}">
+      {% icon "menu" %}
+    </button>
+  </div>
+</header>
+{% endwith %}

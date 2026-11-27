@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block description %}{{ course.tagline }}{% endblock %}
+{% block content %}
+
+  {# Shown once, right after a successful purchase: the stub tears off and the lesson opens. #}
+  {% if just_unlocked %}
+    <div class="unlock" data-unlock role="status">
+      <div class="pass unlock__pass">
+        <div class="unlock__top">
+          <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"/><path class="shackle" d="M8 11V7.5a4 4 0 0 1 8 0V11"/>
+          </svg>
+          <h2>{% translate "It's yours." %}</h2>
+          <p>{{ course.title }}</p>
+        </div>
+        <div class="perforation" aria-hidden="true"></div>
+        <div class="unlock__stub">{% translate "Admit one" %} · {{ user.username }}</div>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="course">
+    {# ---- The pass: what it is, and the stub you buy ---- #}
+    <aside class="pass course__pass">
+      <div class="course__head">
+        <a href="{% url 'courses:list' %}">{% translate "All courses" %}</a>
+        <div class="course-pass__meta">
+          <span class="tag">{{ course.get_track_display }}</span>
+          <span class="tag">{{ course.get_level_display }}</span>
+          {% if unlocked %}<span class="tag tag--accent">{% icon "lock-open" %}{% translate "Yours" %}</span>{% endif %}
+        </div>
+        <h1>{{ course.title }}</h1>
+        <dl class="facts">
+          <div><dt>{% translate "Instructor" %}</dt><dd>{{ course.instructor }}</dd></div>
+          <div><dt>{% translate "Length" %}</dt><dd class="num">{% blocktranslate with m=course.duration_minutes %}{{ m }} min{% endblocktranslate %}</dd></div>
+          <div><dt>{% translate "Students" %}</dt><dd class="num">{{ student_count }}</dd></div>
+        </dl>
+      </div>
+      <div class="perforation" aria-hidden="true"></div>
+      <div class="course__stub">
+        {% if unlocked %}
+          <p>{% translate "You own this course. The lesson and the discussion are open." %}</p>
+          <a class="btn btn--block" href="#lesson">{% icon "play" %}{% translate "Watch the lesson" %}</a>
+        {% else %}
+          <span class="course__price num">{% if course.is_free %}{% translate "Free" %}{% else %}${{ course.price|floatformat:"-2" }}{% endif %}</span>
+          <ul>
+            <li>{% icon "check" %}{% translate "One payment, the course stays yours" %}</li>
+            <li>{% icon "check" %}{% translate "Ask the instructor under the video" %}</li>
+            <li>{% icon "check" %}{% translate "Arabic and English, switch any time" %}</li>
+          </ul>
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url 'payments:checkout' course.slug %}">
+              {% csrf_token %}
+              <button class="btn btn--block" type="submit">
+                {% if course.is_free %}{% translate "Enrol for free" %}{% else %}{% translate "Buy with Stripe" %}{% endif %}
+                {% icon "arrow-right" flip=True %}
+              </button>
+            </form>
+            {% if not course.is_free and not PAYMENTS_ENABLED %}<p class="help">{% translate "Payments aren't configured on this server yet." %}</p>{% endif %}
+          {% else %}
+            <a class="btn btn--block" href="{% url 'accounts:signup' %}?next={{ request.path|urlencode }}">{% translate "Create an account to enrol" %}</a>
+            <a class="btn btn--quiet btn--block" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "I already have an account" %}</a>
+          {% endif %}
+          {% if not course.is_free and PAYMENTS_TEST_MODE %}<p class="help">{% translate "Test mode: pay with card 4242 4242 4242 4242, any future date and CVC." %}</p>{% endif %}
+        {% endif %}
+      </div>
+    </aside>
+
+    <div class="course__main">
+      {# ---- The lesson ---- #}
+      <section id="lesson" aria-label="{% translate 'The lesson' %}">
+        {% if unlocked %}
+          <div class="player">
+            {% if course.embed_url %}
+              <iframe src="{{ course.embed_url }}" title="{{ course.title }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" decoding="async"></iframe>
+            {% elif course.video_file %}
+              <video controls playsinline preload="metadata" poster="{{ course.cover_url }}" src="{% url 'courses:video' course.slug %}"></video>
+            {% else %}
+              <video controls playsinline preload="metadata" poster="{{ course.cover_url }}" src="{{ course.video_url }}"></video>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="player player--locked">
+            <img src="{{ course.cover_url }}" alt="" width="1280" height="720">
+            <div class="player__veil">
+              <span class="lock-seal">{% icon "lock" %}</span>
+              <h2>{% translate "The lesson is locked" %}</h2>
+            </div>
+          </div>
+        {% endif %}
+      </section>
+
+      {# ---- What's inside ---- #}
+      <section class="panel" data-rise>
+        <h2>{% translate "What you'll build" %}</h2>
+        <div class="prose">{{ course.description|linebreaks }}</div>
+        {% if course.lessons %}
+          <h3 class="label outline-title">{% translate "In this lesson" %}</h3>
+          <ol class="outline">{% for lesson in course.lessons %}<li>{{ lesson }}</li>{% endfor %}</ol>
+        {% endif %}
+      </section>
+
+      {# ---- Discussion: only for people who own the course ---- #}
+      {% if unlocked %}
+        <section id="discussion" class="panel">
+          <h2>{% translate "Discussion" %} <span class="num panel__count">{{ comment_count }}</span></h2>
+          <form class="composer" method="post" action="{% url 'courses:comment' course.slug %}">
+            {% csrf_token %}
+            <label class="visually-hidden" for="id_body">{% translate "Your comment" %}</label>
+            {{ form.body }}
+            <div class="composer__row">
+              <span class="help">{% translate "Questions are welcome. Ctrl + Enter to post." %}</span>
+              <button class="btn btn--ink btn--small" type="submit">{% translate "Post comment" %}</button>
+            </div>
+          </form>
+          {% if comments %}
+            <ul class="thread">
+              {% for comment in comments %}{% include "courses/_comment.html" with comment=comment is_reply=False %}{% endfor %}
+            </ul>
+          {% else %}
+            <p class="empty thread-empty">{% translate "No comments yet. Ask the first question." %}</p>
+          {% endif %}
+        </section>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

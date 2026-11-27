@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n humanize icons %}
+{% block title %}{% translate "Dashboard" %}{% endblock %}
+{% block content %}
+  <div class="dash">
+    <div class="dash__top">
+      <h1>{% translate "Dashboard" %}</h1>
+      <div class="dash__actions">
+        <a class="btn" href="{% url 'dashboard:course_new' %}">{% icon "plus" %}{% translate "New course" %}</a>
+        <a class="btn btn--quiet" href="{% url 'dashboard:post_new' %}">{% icon "plus" %}{% translate "New article" %}</a>
+        <a class="btn btn--quiet" href="{% url 'admin:index' %}">{% translate "Full admin" %}</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>{% translate "Revenue, all time" %}</span><strong class="num">${{ revenue|floatformat:"2"|intcomma }}</strong></div>
+      <div class="stat"><span>{% translate "Revenue, last 30 days" %}</span><strong class="num">${{ revenue_30d|floatformat:"2"|intcomma }}</strong></div>
+      <div class="stat"><span>{% translate "Students" %}</span><strong class="num">{{ students }}</strong></div>
+      <div class="stat"><span>{% translate "Enrolments" %}</span><strong class="num">{{ enrollments }}</strong></div>
+    </div>
+
+    <div class="dash__grid">
+      <section class="panel">
+        <h2>{% translate "Courses" %}</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>{% translate "Course" %}</th><th>{% translate "Price" %}</th><th>{% translate "Students" %}</th><th>{% translate "Status" %}</th></tr></thead>
+            <tbody>
+              {% for course in courses %}
+                <tr>
+                  <td><a href="{% url 'dashboard:course_edit' course.pk %}">{{ course.title }}</a></td>
+                  <td class="num">{% if course.is_free %}{% translate "Free" %}{% else %}${{ course.price|floatformat:"-2" }}{% endif %}</td>
+                  <td class="num">{{ course.n_students }}</td>
+                  <td><span class="dot{% if course.is_published %} dot--on{% endif %}"></span>{% if course.is_published %}{% translate "Live" %}{% else %}{% translate "Draft" %}{% endif %}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="4">{% translate "No courses yet." %}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <div class="dash__side">
+        <section class="panel">
+          <h2>{% translate "Recent sales" %}</h2>
+          <table class="table">
+            <tbody>
+              {% for order in recent_orders %}
+                <tr><td>{{ order.user.username }}</td><td>{{ order.course.title }}</td><td class="num">${{ order.amount|floatformat:"-2" }}</td></tr>
+              {% empty %}
+                <tr><td>{% translate "No sales yet." %}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+        <section class="panel">
+          <h2>{% translate "Journal" %}</h2>
+          <table class="table">
+            <tbody>
+              {% for post in posts %}
+                <tr><td><a href="{% url 'dashboard:post_edit' post.pk %}">{{ post.title }}</a></td></tr>
+              {% empty %}
+                <tr><td>{% translate "No articles yet." %}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </div>
+{% endblock %}
